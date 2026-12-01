@@ -59,7 +59,6 @@
           max-width="400"
           variant="outlined"
           autofocus
-          hide-details
           clearable
         />
       </div>

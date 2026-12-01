@@ -23,7 +23,6 @@
             item-title="title"
             item-value="_id"
             density="comfortable"
-            hide-details="auto"
             required
             clearable
           />

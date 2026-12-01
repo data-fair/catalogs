@@ -46,9 +46,6 @@
         <v-tabs-window-item value="configuration">
           <v-defaults-provider
             :defaults="{
-              global: {
-                hideDetails: 'auto'
-              },
               VNumberInput: {
                 inset: true
               }

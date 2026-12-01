@@ -53,7 +53,6 @@
             :label="t('newCatalogTitle')"
             :placeholder="catalog.title + t('copy')"
             class="mt-2"
-            hide-details="auto"
             clearable
           />
         </v-card-text>
@@ -105,7 +104,6 @@
             :label="t('deletePublication')"
             base-color="warning"
             color="warning"
-            hide-details
           />
         </v-card-text>
         <v-card-actions>

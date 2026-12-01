@@ -33,9 +33,6 @@
         <v-stepper-window-item value="1">
           <v-defaults-provider
             :defaults="{
-              global: {
-                hideDetails: 'auto'
-              },
               VNumberInput: {
                 inset: true
               }

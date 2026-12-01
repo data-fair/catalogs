@@ -92,26 +92,18 @@
 
         <!-- Step 3: Catalog configuration -->
         <v-stepper-window-item value="3">
-          <v-defaults-provider
-            :defaults="{
-              global: {
-                hideDetails: 'auto'
-              }
-            }"
-          >
-            <v-form v-model="valid">
-              <vjsf
-                v-if="catalogSchema"
-                v-model="newCatalog"
-                :schema="catalogSchema"
-                :options="vjsfOptions"
-                :sub-agent="true"
-                class="mr-2"
-                data-title="New catalog configuration"
-                prefix-name="catalogConfig_"
-              />
-            </v-form>
-          </v-defaults-provider>
+          <v-form v-model="valid">
+            <vjsf
+              v-if="catalogSchema"
+              v-model="newCatalog"
+              :schema="catalogSchema"
+              :options="vjsfOptions"
+              :sub-agent="true"
+              class="mr-2"
+              data-title="New catalog configuration"
+              prefix-name="catalogConfig_"
+            />
+          </v-form>
         </v-stepper-window-item>
       </v-stepper-window>
 

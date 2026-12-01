@@ -132,7 +132,6 @@
           :label="t('deleteImportedDataset')"
           base-color="warning"
           color="warning"
-          hide-details
         />
       </v-card-text>
       <v-card-actions>
