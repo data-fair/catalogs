@@ -2,9 +2,7 @@
   "name": "api",
   "main": "index.ts",
   "type": "module",
-  "scripts": {
-    "dev": "NODE_ENV=development DEBUG=webhooks-* IGNORE_ASSERT_REQ_INTERNAL=true nodemon -e js,ts,json index.ts"
-  },
+  "scripts": {},
   "imports": {
     "#config": "./src/config.ts",
     "#doc/*": "./doc/*",
@@ -20,11 +18,11 @@
   },
   "dependencies": {
     "@data-fair/catalogs-shared": "*",
-    "@data-fair/lib-common-types": "^1.27.0",
+    "@data-fair/lib-common-types": "^1.28.1",
     "@data-fair/lib-express": "^2.0.0",
     "@data-fair/lib-node": "^3.0.0",
     "@data-fair/lib-node-registry": "^0.7.2",
-    "@data-fair/lib-utils": "^1.10.1",
+    "@data-fair/lib-utils": "^1.15.0",
     "config": "^5.0.1",
     "debug": "^4.4.1",
     "express": "^5.2.0",

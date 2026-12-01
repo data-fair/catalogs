@@ -6,27 +6,35 @@ import type { SessionStateAuthenticated } from '@data-fair/lib-express'
 import { getNextImportDate } from '@data-fair/catalogs-shared/cron.ts'
 import mongo from '#mongo'
 
+const importTitles = {
+  create: (title: string) => ({ en: `The import of the resource ${title} was created`, fr: `L'import de la ressource ${title} a été créé` }),
+  update: (title: string) => ({ en: `The import of the resource ${title} was updated`, fr: `L'import de la ressource ${title} a été modifié` }),
+  delete: (title: string) => ({ en: `The import of the resource ${title} was deleted`, fr: `L'import de la ressource ${title} a été supprimé` }),
+  replace: (title: string) => ({
+    en: `The import of the resource ${title} was deleted (replaced by a new import)`,
+    fr: `L'import de la ressource ${title} a été supprimé (remplacé par un nouvel import)`
+  })
+}
+
 /**
- * Helper function to send events related to catalogs
- * @param catalog The catalog object
- * @param actionText The text describing the action (e.g. "a été créé")
- * @param topicAction The action part of the topic key (e.g. "create", "delete")
- * @param sessionState Optional session state for authentication
+ * Send an event about an import (its errors are sent by the worker).
+ * @param topicAction The action part of the topic key
+ * @param textAction The text of the title, when it is more precise than the topic action
  */
 export const sendImportEvent = (
   imp: Import,
-  actionText: string,
-  topicAction: string,
-  sessionState: SessionStateAuthenticated
+  topicAction: 'create' | 'update' | 'delete',
+  sessionState: SessionStateAuthenticated,
+  textAction: keyof typeof importTitles = topicAction
 ) => {
   eventsQueue.pushEvent({
-    title: `L'import de la resource ${imp.remoteResource.title} ${actionText}`,
+    title: importTitles[textAction](imp.remoteResource.title || imp.remoteResource.id),
     topic: { key: `catalogs:import-${topicAction}:${imp._id}` },
     sender: imp.owner,
     resource: {
       type: 'catalog',
       id: imp.catalog.id,
-      title: 'Catalogue associé : ' + imp.catalog.title,
+      title: imp.catalog.title,
     }
   }, sessionState)
 }
@@ -40,18 +48,16 @@ export const validateImport = async (imp: Partial<Import>) => {
 
 /**
  * Apply changes to an import (a PATCH, or a PUT of its configuration): null removes a property.
- * Computes the next import date when the scheduling changes, stamps the update, validates and saves
+ * Computes the next import date when the scheduling or its activation changes, stamps the update, validates and saves
  * the result, sends the event and the websocket update. Returns the saved import.
  */
 export const updateImport = async (importDoc: Import, changes: Record<string, any>, sessionState: SessionStateAuthenticated) => {
   changes = { ...changes }
-  // Set the next import date based on scheduling if scheduling was updated
-  if (changes.scheduling !== undefined) {
-    if (!changes.scheduling || (Array.isArray(changes.scheduling) && changes.scheduling.length === 0)) {
-      changes.nextImportDate = null
-    } else {
-      changes.nextImportDate = getNextImportDate(changes.scheduling)
-    }
+  // a paused import has no next import date: the worker only schedules active ones
+  if (changes.scheduling !== undefined || changes.isSchedulingActive !== undefined) {
+    const scheduling = changes.scheduling !== undefined ? changes.scheduling : importDoc.scheduling
+    const isSchedulingActive = changes.isSchedulingActive !== undefined ? changes.isSchedulingActive : importDoc.isSchedulingActive
+    changes.nextImportDate = (isSchedulingActive && scheduling?.length && getNextImportDate(scheduling)) || null
   }
   changes.updated = { id: sessionState.user.id, name: sessionState.user.name, date: new Date().toISOString() }
 
@@ -70,7 +76,7 @@ export const updateImport = async (importDoc: Import, changes: Record<string, an
   const patchedImport = await validateImport(merged)
   await mongo.imports.updateOne({ _id: importDoc._id }, patch)
 
-  sendImportEvent(patchedImport, 'a été modifié', 'update', sessionState)
+  sendImportEvent(patchedImport, 'update', sessionState)
   await wsEmit(`import/${importDoc._id}`, patchedImport)
   return patchedImport
 }

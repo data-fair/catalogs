@@ -70,7 +70,7 @@ router.post('/', requireOperationScope('postImport'), async (req, res) => {
     })
     if (existingImport && getAccountRole(sessionState, existingImport.owner) === 'admin') {
       await mongo.imports.deleteOne({ _id: existingImport._id })
-      sendImportEvent(existingImport, 'a été supprimé (remplacé par un nouvel import)', 'delete', sessionState)
+      sendImportEvent(existingImport, 'delete', sessionState, 'replace')
     }
   }
 
@@ -81,6 +81,9 @@ router.post('/', requireOperationScope('postImport'), async (req, res) => {
   imp.status = 'waiting'
   // the validator applies no defaults: the worker only schedules imports with isSchedulingActive true
   imp.isSchedulingActive = imp.isSchedulingActive ?? importSchema.properties.isSchedulingActive.default
+  imp.scheduling = imp.scheduling ?? []
+  imp.shouldUpdateMetadata = imp.shouldUpdateMetadata ?? importSchema.properties.shouldUpdateMetadata.default
+  imp.shouldUpdateSchema = imp.shouldUpdateSchema ?? importSchema.properties.shouldUpdateSchema.default
   imp.waitingAt = new Date().toISOString()
   imp.created = imp.updated = {
     id: sessionState.user.id,
@@ -88,13 +91,13 @@ router.post('/', requireOperationScope('postImport'), async (req, res) => {
     date: new Date().toISOString()
   }
 
-  // Set the next import date based on scheduling
-  if (imp.scheduling) imp.nextImportDate = getNextImportDate(imp.scheduling)
+  // a paused import has no next import date: the worker only schedules active ones
+  if (imp.isSchedulingActive && imp.scheduling.length) imp.nextImportDate = getNextImportDate(imp.scheduling)
 
   const validImport = await validateImport(imp)
   await mongo.imports.insertOne(validImport)
 
-  sendImportEvent(validImport, 'a été créé', 'create', sessionState)
+  sendImportEvent(validImport, 'create', sessionState)
   res.status(201).json(validImport)
 })
 
@@ -141,7 +144,7 @@ router.delete('/:id', requireOperationScope('deleteImport'), async (req, res) =>
   assertAccountRole(sessionState, importDoc.owner, 'admin')
 
   await mongo.imports.deleteOne({ _id: req.params.id })
-  sendImportEvent(importDoc, 'a été supprimé', 'delete', sessionState)
+  sendImportEvent(importDoc, 'delete', sessionState)
 
   res.status(204).send()
 })

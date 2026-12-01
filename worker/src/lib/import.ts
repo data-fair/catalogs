@@ -6,12 +6,13 @@ import fs from 'fs-extra'
 import FormData from 'form-data'
 import tmp from 'tmp-promise'
 import { emit as wsEmit } from '@data-fair/lib-node/ws-emitter.js'
-import eventsQueue from '@data-fair/lib-node/events-queue.js'
+import { sendTaskErrorEvent } from './events.ts'
 import log from '@data-fair/lib-node/log.js'
 import { decipherSecrets } from '@data-fair/catalogs-shared/cipher.ts'
 // data-fair is a service of our own infrastructure (configured private URL, not user input)
 import { privateAxiosInstance as axios } from '@data-fair/lib-node/axios.js'
 import prepareLog from './logs.ts'
+import { dataFairAPIKey } from './data-fair-api-key.ts'
 import config from '#config'
 import mongo from '#mongo'
 
@@ -36,27 +37,7 @@ const handleImportError = async (type: 'upload' | 'download', imp: Import, err: 
   // download: the remote catalog failed (upstream, warn); upload: data-fair, our own infrastructure (error)
   if (type === 'download') log.warn('failed to download the resource file', { code: 'worker-download-failed', err })
   else log.error('failed to upload the resource file', { code: 'worker-upload-failed', err })
-  eventsQueue.pushEvent({
-    title: `L'import de la resource ${imp.remoteResource.title} à échoué`,
-    topic: { key: `catalogs:import-error:${imp._id}` },
-    sender: imp.owner,
-    resource: {
-      type: 'catalog',
-      id: imp.catalog.id,
-      title: 'Catalogue associé : ' + imp.catalog.title
-    },
-    originator: {
-      internalProcess: {
-        id: 'catalogs-worker',
-        name: 'Catalogs Worker'
-      }
-    },
-    urlParams: {
-      catalogId: imp.catalog.id,
-      type: 'imports',
-      itemId: imp._id
-    }
-  })
+  sendTaskErrorEvent('import', imp, imp.remoteResource.title || imp.remoteResource.id)
 }
 
 /**
@@ -89,7 +70,7 @@ const uploadRestDataset = async (
       data: datasetResource,
       headers: {
         'content-type': 'application/json',
-        'x-apiKey': config.dataFairAPIKey,
+        'x-apiKey': dataFairAPIKey(),
         'x-account': JSON.stringify(account),
         'User-Agent': `@data-fair/catalogs (${catalog.plugin})`,
         host: config.host
@@ -111,7 +92,7 @@ const uploadRestDataset = async (
     headers: {
       'Content-Type': 'text/csv',
       'Content-Length': fs.statSync(resource.filePath).size,
-      'x-apiKey': config.dataFairAPIKey,
+      'x-apiKey': dataFairAPIKey(),
       'x-account': JSON.stringify(account),
       'User-Agent': `@data-fair/catalogs (${catalog.plugin})`,
       host: config.host
@@ -160,7 +141,7 @@ const uploadStandardDataset = async (
     headers: {
       ...formData.getHeaders(),
       'content-length': contentLength.toString(),
-      'x-apiKey': config.dataFairAPIKey,
+      'x-apiKey': dataFairAPIKey(),
       'x-account': JSON.stringify(account),
       'User-Agent': `@data-fair/catalogs (${catalog.plugin})`,
       host: config.host
@@ -176,7 +157,7 @@ const uploadStandardDataset = async (
       baseURL: config.privateDataFairUrl,
       data: { remoteFile: null },
       headers: {
-        'x-apiKey': config.dataFairAPIKey,
+        'x-apiKey': dataFairAPIKey(),
         'x-account': JSON.stringify(catalog.owner),
         'User-Agent': `@data-fair/catalogs (${catalog.plugin})`,
         host: config.host
@@ -261,7 +242,7 @@ const uploadDataset = async (log: ReturnType<typeof prepareLog>, catalog: Catalo
           data: attachmentFormData,
           headers: {
             ...attachmentFormData.getHeaders(),
-            'x-apiKey': config.dataFairAPIKey,
+            'x-apiKey': dataFairAPIKey(),
             'x-account': JSON.stringify(catalog.owner),
             'User-Agent': `@data-fair/catalogs (${catalog.plugin})`,
             host: config.host
@@ -289,7 +270,7 @@ const uploadDataset = async (log: ReturnType<typeof prepareLog>, catalog: Catalo
       baseURL: config.privateDataFairUrl,
       data: { attachments },
       headers: {
-        'x-apiKey': config.dataFairAPIKey,
+        'x-apiKey': dataFairAPIKey(),
         'x-account': JSON.stringify(catalog.owner),
         'User-Agent': `@data-fair/catalogs (${catalog.plugin})`,
         host: config.host

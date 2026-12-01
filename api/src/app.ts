@@ -61,19 +61,18 @@ app.get('/api/ping', async (req, res) => {
 
 app.use('/api', (req, res) => { res.status(404).send('unknown api endpoint') })
 
-if (process.env.NODE_ENV !== 'development') {
-  // in development the UI is served by the Vite dev server through nginx
-  const cspDirectives = { ...defaultNonceCSPDirectives }
-  // necessary to use vjsf without pre-compilation
-  cspDirectives['script-src'] = "'unsafe-eval' " + defaultNonceCSPDirectives['script-src']
-  cspDirectives['connect-src'] = "'self' https:"
-  app.use(await createSpaMiddleware(resolve(import.meta.dirname, '../../ui/dist'), uiConfig, {
-    csp: {
-      nonce: true,
-      header: cspDirectives
-    },
-    privateDirectoryUrl: config.privateDirectoryUrl
-  }))
-}
+// the built UI (ui/dist, built by dev-setup in development): in development nginx can send the UI to the Vite dev
+// server instead, or here to test the built UI
+const cspDirectives = { ...defaultNonceCSPDirectives }
+// necessary to use vjsf without pre-compilation
+cspDirectives['script-src'] = "'unsafe-eval' " + defaultNonceCSPDirectives['script-src']
+cspDirectives['connect-src'] = "'self' https:"
+app.use(await createSpaMiddleware(resolve(import.meta.dirname, '../../ui/dist'), uiConfig, {
+  csp: {
+    nonce: true,
+    header: cspDirectives
+  },
+  privateDirectoryUrl: config.privateDirectoryUrl
+}))
 
 app.use(errorHandler)
