@@ -164,9 +164,9 @@
 <script setup lang="ts">
 import type { Capability } from '@data-fair/types-catalogs'
 import type { AgentWizardStep } from '~/composables/use-agent-wizard'
+import type { Options as VjsfOptions } from '@koumoul/vjsf'
 import { emitAgentEvent } from '@data-fair/lib-vue-agents'
 import Vjsf from '@koumoul/vjsf/webmcp'
-import type { Options as VjsfOptions } from '@koumoul/vjsf'
 import jsonSchema from '@data-fair/lib-utils/json-schema.js'
 import { resolvedSchema as publicationSchemaBase, type Publication } from '#api/types/publication'
 

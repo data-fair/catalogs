@@ -170,6 +170,7 @@
 
 <script setup lang="ts">
 import type { Import } from '#api/types'
+import type { Options as VjsfOptions } from '@koumoul/vjsf'
 
 import { utcs } from '@data-fair/catalogs-shared/utcs.ts'
 import cronstrue from 'cronstrue'
@@ -178,7 +179,6 @@ import 'cronstrue/locales/fr'
 
 import { emitAgentEvent } from '@data-fair/lib-vue-agents'
 import Vjsf from '@koumoul/vjsf/webmcp'
-import type { Options as VjsfOptions } from '@koumoul/vjsf'
 import jsonSchema from '@data-fair/lib-utils/json-schema.js'
 import { resolvedSchema as importSchemaBase } from '#api/types/import'
 import { toCRON } from '@data-fair/catalogs-shared/cron.ts'

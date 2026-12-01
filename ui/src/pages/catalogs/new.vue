@@ -165,11 +165,11 @@
 import type { Account } from '@data-fair/lib-common-types/session'
 import type { Plugin } from '#api/types'
 import type { CatalogPostReq } from '#api/doc'
+import type { Options as VjsfOptions } from '@koumoul/vjsf'
 
 import { computedAsync, until } from '@vueuse/core'
 import { emitAgentEvent, useAgentTool } from '@data-fair/lib-vue-agents'
 import Vjsf from '@koumoul/vjsf/webmcp'
-import type { Options as VjsfOptions } from '@koumoul/vjsf'
 import DfLayoutFetchError from '@data-fair/lib-vuetify/layout-fetch-error.vue'
 import OwnerPick from '@data-fair/lib-vuetify/owner-pick.vue'
 import jsonSchema from '@data-fair/lib-utils/json-schema.js'

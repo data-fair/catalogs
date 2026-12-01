@@ -28,9 +28,9 @@
 
 <script setup lang="ts">
 import type { Catalog } from '#api/types'
+import type { Options as VjsfOptions } from '@koumoul/vjsf'
 
 import Vjsf from '@koumoul/vjsf/webmcp'
-import type { Options as VjsfOptions } from '@koumoul/vjsf'
 import jsonSchema from '@data-fair/lib-utils/json-schema.js'
 import { resolvedSchema as catalogSchemaBase } from '#api/types/catalog'
 
