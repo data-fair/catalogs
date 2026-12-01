@@ -21,18 +21,6 @@
   </v-card>
 </template>
 
-<script setup lang="ts">
-import type { Import } from '#api/types'
-
-const { t } = useI18n()
-const { dayjs } = useLocaleDayjs()
-
-const { imp } = defineProps<{
-  imp: Import
-}>()
-
-</script>
-
 <i18n lang="yaml">
   en:
     error: 'Error'
@@ -57,6 +45,18 @@ const { imp } = defineProps<{
     nextImportDate: 'Date du prochain import :'
 
 </i18n>
+
+<script setup lang="ts">
+import type { Import } from '#api/types'
+
+const { t } = useI18n()
+const { dayjs } = useLocaleDayjs()
+
+const { imp } = defineProps<{
+  imp: Import
+}>()
+
+</script>
 
 <style scoped>
 </style>

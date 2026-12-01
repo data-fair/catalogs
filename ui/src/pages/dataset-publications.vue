@@ -38,10 +38,10 @@
 
           <v-btn
             :disabled="!effectiveCatalogId || (selectedCatalogRequiresPublicationSite && !hasPublicationSites)"
+            :href="`/data-fair/catalogs/${effectiveCatalogId}/publications/new?datasetId=${datasetId}`"
             color="primary"
             variant="flat"
             class="mt-2"
-            :href="`/data-fair/catalogs/${effectiveCatalogId}/publications/new?datasetId=${datasetId}`"
             target="_top"
           >
             {{ onlyCatalog ? t('createNewPublicationOn', { catalog: onlyCatalog.title }) : t('createNewPublication') }}
@@ -54,6 +54,25 @@
     </template>
   </v-container>
 </template>
+
+<i18n lang="yaml">
+  en:
+    createNewPublication: Create a new publication
+    createNewPublicationOn: 'Create a publication on "{catalog}"'
+    noCatalogs: You have not yet configured any catalog that supports dataset publication.
+    publicationSiteRequired: This catalog requires that the dataset be published on a portal. Please publish it on a portal before publishing to this catalog.
+    selectCatalog: Select a catalog
+    catalogRequired: Please select a catalog
+
+  fr:
+    createNewPublication: Créer une nouvelle publication
+    createNewPublicationOn: 'Créer une publication sur "{catalog}"'
+    noCatalogs: Vous n'avez pas encore configuré de catalogue qui supporte la publication de jeux de données.
+    publicationSiteRequired: Ce catalogue nécessite que le jeu de données soit publié sur un portail. Veuillez le publier sur un portail avant de le publier sur ce catalogue.
+    selectCatalog: Sélectionner un catalogue
+    catalogRequired: Veuillez sélectionner un catalogue
+
+</i18n>
 
 <script setup lang="ts">
 import type { CatalogsGetRes } from '#api/doc'
@@ -102,25 +121,6 @@ const selectedCatalogRequiresPublicationSite = computed(() => {
 })
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    createNewPublication: Create a new publication
-    createNewPublicationOn: 'Create a publication on "{catalog}"'
-    noCatalogs: You have not yet configured any catalog that supports dataset publication.
-    publicationSiteRequired: This catalog requires that the dataset be published on a portal. Please publish it on a portal before publishing to this catalog.
-    selectCatalog: Select a catalog
-    catalogRequired: Please select a catalog
-
-  fr:
-    createNewPublication: Créer une nouvelle publication
-    createNewPublicationOn: 'Créer une publication sur "{catalog}"'
-    noCatalogs: Vous n'avez pas encore configuré de catalogue qui supporte la publication de jeux de données.
-    publicationSiteRequired: Ce catalogue nécessite que le jeu de données soit publié sur un portail. Veuillez le publier sur un portail avant de le publier sur ce catalogue.
-    selectCatalog: Sélectionner un catalogue
-    catalogRequired: Veuillez sélectionner un catalogue
-
-</i18n>
 
 <style scoped>
 </style>

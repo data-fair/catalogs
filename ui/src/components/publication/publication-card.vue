@@ -27,19 +27,6 @@
   </v-card>
 </template>
 
-<script setup lang="ts">
-import type { Publication } from '#api/types'
-
-const { t } = useI18n()
-const { dayjs } = useLocaleDayjs()
-
-const { publication } = defineProps<{
-  publication: Publication
-  fromCatalog?: boolean
-}>()
-
-</script>
-
 <i18n lang="yaml">
   en:
     error: 'Error'
@@ -78,3 +65,16 @@ const { publication } = defineProps<{
     publishAsResource: 'Ce jeu de données est publié en tant que ressource du jeu de données distant'
 
 </i18n>
+
+<script setup lang="ts">
+import type { Publication } from '#api/types'
+
+const { t } = useI18n()
+const { dayjs } = useLocaleDayjs()
+
+const { publication } = defineProps<{
+  publication: Publication
+  fromCatalog?: boolean
+}>()
+
+</script>

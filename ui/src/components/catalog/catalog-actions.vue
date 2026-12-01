@@ -6,8 +6,8 @@
     >
       <template #prepend>
         <v-icon
-          color="primary"
           :icon="mdiPlusCircle"
+          color="primary"
         />
       </template>
       {{ t('createNewImport') }}
@@ -19,8 +19,8 @@
     >
       <template #prepend>
         <v-icon
-          color="primary"
           :icon="mdiPlusCircle"
+          color="primary"
         />
       </template>
       {{ t('createNewPublication') }}
@@ -35,8 +35,8 @@
         <v-list-item v-bind="props">
           <template #prepend>
             <v-icon
-              color="primary"
               :icon="mdiContentDuplicate"
+              color="primary"
             />
           </template>
           {{ t('duplicate') }}
@@ -66,9 +66,9 @@
             {{ t('cancel') }}
           </v-btn>
           <v-btn
+            :loading="duplicateCatalog.loading.value"
             color="primary"
             variant="flat"
-            :loading="duplicateCatalog.loading.value"
             @click="duplicateCatalog.execute()"
           >
             {{ t('duplicate') }}
@@ -86,8 +86,8 @@
         <v-list-item v-bind="props">
           <template #prepend>
             <v-icon
-              color="warning"
               :icon="mdiDelete"
+              color="warning"
             />
           </template>
           {{ t('delete') }}
@@ -102,10 +102,10 @@
           <v-checkbox
             v-if="supportPublication"
             v-model="deletePublication"
+            :label="t('deletePublication')"
             base-color="warning"
             color="warning"
             hide-details
-            :label="t('deletePublication')"
           />
         </v-card-text>
         <v-card-actions>
@@ -117,9 +117,9 @@
             {{ t('no') }}
           </v-btn>
           <v-btn
+            :loading="deleteCatalog.loading.value"
             color="warning"
             variant="flat"
-            :loading="deleteCatalog.loading.value"
             @click="deleteCatalog.execute()"
           >
             {{ t('yes') }}
@@ -137,8 +137,8 @@
         <v-list-item v-bind="props">
           <template #prepend>
             <v-icon
-              color="warning"
               :icon="mdiAccount"
+              color="warning"
             />
           </template>
           {{ t('changeOwner') }}
@@ -150,8 +150,8 @@
         </v-card-title>
         <v-progress-linear
           v-if="changeOwner.loading.value"
-          indeterminate
           color="warning"
+          indeterminate
         />
         <v-card-text>
           <owner-pick
@@ -161,9 +161,9 @@
             other-accounts
           />
           <v-alert
-            type="warning"
             :title="t('sensitiveOperation')"
             :text="t('changeOwnerWarning')"
+            type="warning"
             variant="outlined"
           />
         </v-card-text>
@@ -176,10 +176,10 @@
             {{ t('cancel') }}
           </v-btn>
           <v-btn
-            color="warning"
-            variant="flat"
             :disabled="!ownersReady"
             :loading="changeOwner.loading.value"
+            color="warning"
+            variant="flat"
             @click="changeOwner.execute()"
           >
             {{ t('confirm') }}
@@ -189,6 +189,61 @@
     </v-menu>
   </template>
 </template>
+
+<i18n lang="yaml">
+  en:
+    cancel: Cancel
+    catalogDeleted: Catalog deleted!
+    catalogDuplicated: Catalog duplicated!
+    changeOwner: Change owner
+    changeOwnerWarning: Changing the owner of a catalog may have consequences on the execution of the catalog.
+    confirm: Confirm
+    confirmDeleteCatalog: Do you really want to delete the catalog "{title}"? Deletion is permanent and data cannot be recovered.
+    copy: " (copy)"
+    createNewImport: Create new import
+    createNewPublication: Create new publication
+    delete: Delete catalog
+    deleteCatalog: Delete catalog
+    deletePublication: Delete also all publications of this catalog
+    descriptionDuplicateCatalog: You are about to create a copy of the catalog "{title}".
+    duplicate: Duplicate catalog
+    duplicateCatalog: Duplicate catalog
+    errorChangingOwner: Error while changing the owner
+    errorDeletingCatalog: Error while deleting the catalog
+    errorDuplicatingCatalog: Error while duplicating the catalog
+    newCatalogTitle: New catalog title
+    no: No
+    ownerChanged: Owner changed!
+    sensitiveOperation: Sensitive operation
+    yes: Yes
+
+  fr:
+    cancel: Annuler
+    catalogDeleted: Catalogue supprimé !
+    catalogDuplicated: Catalogue dupliqué !
+    changeOwner: Changer le propriétaire
+    changeOwnerWarning: Changer le propriétaire d'un catalogue peut avoir des conséquences sur l'execution du catalogue.
+    confirm: Confirmer
+    confirmDeleteCatalog: Voulez-vous vraiment supprimer le catalogue "{title}" ? La suppression est définitive et les données ne pourront pas être récupérées.
+    copy: " (copie)"
+    createNewImport: Créer un nouvel import
+    createNewPublication: Créer une nouvelle publication
+    delete: Supprimer le catalogue
+    deleteCatalog: Suppression du catalogue
+    deletePublication: Supprimer également toutes les publications de ce catalogue
+    descriptionDuplicateCatalog: Vous êtes sur le point de créer une copie du catalogue "{title}".
+    duplicate: Dupliquer le catalogue
+    duplicateCatalog: Duplication du catalogue
+    errorChangingOwner: Erreur lors de le changement de propriétaire
+    errorDeletingCatalog: Erreur lors de la suppression du catalogue
+    errorDuplicatingCatalog: Erreur lors de la duplication du catalogue
+    newCatalogTitle: Titre du nouveau catalogue
+    no: Non
+    ownerChanged: Propriétaire changé !
+    sensitiveOperation: Opération sensible
+    yes: Oui
+
+</i18n>
 
 <script setup lang="ts">
 import ownerPick from '@data-fair/lib-vuetify/owner-pick.vue'
@@ -258,61 +313,6 @@ const duplicateCatalog = useAsyncAction(
   }
 )
 </script>
-
-<i18n lang="yaml">
-  en:
-    cancel: Cancel
-    catalogDeleted: Catalog deleted!
-    catalogDuplicated: Catalog duplicated!
-    changeOwner: Change owner
-    changeOwnerWarning: Changing the owner of a catalog may have consequences on the execution of the catalog.
-    confirm: Confirm
-    confirmDeleteCatalog: Do you really want to delete the catalog "{title}"? Deletion is permanent and data cannot be recovered.
-    copy: " (copy)"
-    createNewImport: Create new import
-    createNewPublication: Create new publication
-    delete: Delete catalog
-    deleteCatalog: Delete catalog
-    deletePublication: Delete also all publications of this catalog
-    descriptionDuplicateCatalog: You are about to create a copy of the catalog "{title}".
-    duplicate: Duplicate catalog
-    duplicateCatalog: Duplicate catalog
-    errorChangingOwner: Error while changing the owner
-    errorDeletingCatalog: Error while deleting the catalog
-    errorDuplicatingCatalog: Error while duplicating the catalog
-    newCatalogTitle: New catalog title
-    no: No
-    ownerChanged: Owner changed!
-    sensitiveOperation: Sensitive operation
-    yes: Yes
-
-  fr:
-    cancel: Annuler
-    catalogDeleted: Catalogue supprimé !
-    catalogDuplicated: Catalogue dupliqué !
-    changeOwner: Changer le propriétaire
-    changeOwnerWarning: Changer le propriétaire d'un catalogue peut avoir des conséquences sur l'execution du catalogue.
-    confirm: Confirmer
-    confirmDeleteCatalog: Voulez-vous vraiment supprimer le catalogue "{title}" ? La suppression est définitive et les données ne pourront pas être récupérées.
-    copy: " (copie)"
-    createNewImport: Créer un nouvel import
-    createNewPublication: Créer une nouvelle publication
-    delete: Supprimer le catalogue
-    deleteCatalog: Suppression du catalogue
-    deletePublication: Supprimer également toutes les publications de ce catalogue
-    descriptionDuplicateCatalog: Vous êtes sur le point de créer une copie du catalogue "{title}".
-    duplicate: Dupliquer le catalogue
-    duplicateCatalog: Duplication du catalogue
-    errorChangingOwner: Erreur lors de le changement de propriétaire
-    errorDeletingCatalog: Erreur lors de la suppression du catalogue
-    errorDuplicatingCatalog: Erreur lors de la duplication du catalogue
-    newCatalogTitle: Titre du nouveau catalogue
-    no: Non
-    ownerChanged: Propriétaire changé !
-    sensitiveOperation: Opération sensible
-    yes: Oui
-
-</i18n>
 
 <style scoped>
 </style>

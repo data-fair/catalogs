@@ -1,7 +1,7 @@
 <template data-iframe-height>
   <v-list-item
-    class="mb-4"
     :title="t(`${type}.status.${item.status}`, { statusDate })"
+    class="mb-4"
   >
     <template #prepend>
       <v-progress-circular
@@ -56,6 +56,36 @@
     </v-expansion-panel>
   </v-expansion-panels>
 </template>
+
+<i18n lang="yaml">
+en:
+  import:
+    status:
+      waiting: Waiting for import
+      running: 'Import in progress'
+      done: 'Last import completed - {statusDate}'
+      error: 'Last import failed'
+  publication:
+    status:
+      waiting: Waiting for publication
+      running: 'Publication in progress'
+      done: 'Last publication completed - {statusDate}'
+      error: 'Last publication failed'
+
+fr:
+  import:
+    status:
+      waiting: "En attente d'import"
+      running: "En cours d'import"
+      done: "Dernier import terminé - {statusDate}"
+      error: "Dernier import en erreur"
+  publication:
+    status:
+      waiting: "En attente de publication"
+      running: "En cours de publication"
+      done: "Dernière publication terminée - {statusDate}"
+      error: "Dernière publication en erreur"
+</i18n>
 
 <script setup lang="ts">
 import type { Log } from '@data-fair/types-catalogs'
@@ -134,36 +164,6 @@ const colorsByStatus = {
   error: 'error'
 }
 </script>
-
-<i18n lang="yaml">
-en:
-  import:
-    status:
-      waiting: Waiting for import
-      running: 'Import in progress'
-      done: 'Last import completed - {statusDate}'
-      error: 'Last import failed'
-  publication:
-    status:
-      waiting: Waiting for publication
-      running: 'Publication in progress'
-      done: 'Last publication completed - {statusDate}'
-      error: 'Last publication failed'
-
-fr:
-  import:
-    status:
-      waiting: "En attente d'import"
-      running: "En cours d'import"
-      done: "Dernier import terminé - {statusDate}"
-      error: "Dernier import en erreur"
-  publication:
-    status:
-      waiting: "En attente de publication"
-      running: "En cours de publication"
-      done: "Dernière publication terminée - {statusDate}"
-      error: "Dernière publication en erreur"
-</i18n>
 
 <style scoped>
 </style>

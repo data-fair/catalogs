@@ -3,8 +3,8 @@
   <v-list-item to="/catalogs/new">
     <template #prepend>
       <v-icon
-        color="primary"
         :icon="mdiPlusCircle"
+        color="primary"
       />
     </template>
     {{ t('createNewCatalog') }}
@@ -21,8 +21,8 @@
       <v-list-item v-bind="props">
         <template #prepend>
           <v-icon
-            color="primary"
             :icon="mdiBell"
+            color="primary"
           />
         </template>
         {{ t('notifications') }}
@@ -47,9 +47,9 @@
   <v-autocomplete
     v-model="pluginsSelected"
     :items="pluginsItems"
+    :label="t('plugin')"
     item-title="display"
     item-value="pluginKey"
-    :label="t('plugin')"
     class="mt-4 mx-4"
     chips
     closable-chips
@@ -60,9 +60,9 @@
   <v-switch
     v-if="adminMode"
     v-model="showAll"
+    :label="t('showAllCatalogs')"
     color="admin"
     class="mt-2 mx-4 text-admin"
-    :label="t('showAllCatalogs')"
   />
 
   <!-- Owner filters (only if showAll and admin) -->
@@ -70,9 +70,9 @@
     v-if="showAll"
     v-model="ownersSelected"
     :items="ownersItems"
+    :label="t('owner')"
     item-title="display"
     item-value="ownerKey"
-    :label="t('owner')"
     color="admin"
     class="mt-2 mx-4 text-admin"
     chips
@@ -81,6 +81,29 @@
     multiple
   />
 </template>
+
+<i18n lang="yaml">
+  en:
+    createNewCatalog: Create a new catalog
+    deletedPlugin: "Deleted - {key}"
+    importError: An import failed.
+    notifications: Notifications
+    owner: Owner
+    plugin: Plugin
+    publicationError: A publication failed.
+    showAllCatalogs: Show all catalogs
+
+  fr:
+    createNewCatalog: Créer un nouveau catalogue
+    deletedPlugin: "Supprimé - {key}"
+    importError: Un import a échoué.
+    notifications: Notifications
+    owner: Propriétaire
+    plugin: Plugin
+    publicationError: Une publication a échoué.
+    showAllCatalogs: Voir tous les catalogues
+
+</i18n>
 
 <script setup lang="ts">
 import type { CatalogsFacets } from '#api/doc'
@@ -152,29 +175,6 @@ const ownersItems = computed(() => {
     .sort((a, b) => a.display.localeCompare(b.display))
 })
 </script>
-
-<i18n lang="yaml">
-  en:
-    createNewCatalog: Create a new catalog
-    deletedPlugin: "Deleted - {key}"
-    importError: An import failed.
-    notifications: Notifications
-    owner: Owner
-    plugin: Plugin
-    publicationError: A publication failed.
-    showAllCatalogs: Show all catalogs
-
-  fr:
-    createNewCatalog: Créer un nouveau catalogue
-    deletedPlugin: "Supprimé - {key}"
-    importError: Un import a échoué.
-    notifications: Notifications
-    owner: Propriétaire
-    plugin: Plugin
-    publicationError: Une publication a échoué.
-    showAllCatalogs: Voir tous les catalogues
-
-</i18n>
 
 <style scoped>
 </style>

@@ -1,8 +1,8 @@
 <template>
   <v-container
-    data-iframe-height
     style="min-height:800px"
     class="pa-0"
+    data-iframe-height
     fluid
   >
     <v-stepper
@@ -12,9 +12,9 @@
       <v-stepper-header>
         <v-stepper-item
           :title="t('stepTitles.configurePublication')"
-          value="1"
           :color="step === '1' ? 'primary' : ''"
           :complete="validPublicationConfig"
+          value="1"
           editable
         />
 
@@ -23,9 +23,9 @@
         <v-stepper-item
           v-if="effectiveAction && effectiveAction !== 'createFolderInRoot'"
           :title="t(`stepTitles.${effectiveAction}`)"
-          value="2"
           :color="step === '2' ? 'primary' : ''"
           :editable="!!selectedFolderOrResource"
+          value="2"
         />
       </v-stepper-header>
 
@@ -47,9 +47,9 @@
                 v-model="publicationConfig"
                 :schema="publicationSchema"
                 :options="vjsfOptions"
+                :sub-agent="true"
                 data-title="New publication configuration"
                 prefix-name="publicationConfig_"
-                :sub-agent="true"
               />
             </v-form>
           </v-defaults-provider>
@@ -87,10 +87,10 @@
             <v-spacer v-if="step === '1'" />
             <v-btn
               v-bind="props"
-              color="primary"
-              variant="flat"
               :disabled="step === '1' ? !validPublicationConfig: !selectedFolderOrResource"
               :loading="step === '2' ? createPublication.loading.value : false"
+              color="primary"
+              variant="flat"
             >
               <template v-if="step === '1'">
                 {{ effectiveAction === 'createFolderInRoot' ? t('actionButtons.createFolderInRoot') : t('actionButtons.next') }}
@@ -105,6 +105,64 @@
     </v-stepper>
   </v-container>
 </template>
+
+<i18n lang="yaml">
+  en:
+    catalogs: Catalogs
+    publications: Publications
+    createNewPublication: Create new publication
+
+    actionLabels:
+      createFolderInRoot: Create folder in root
+      createFolder: Create folder
+      createResource: Create resource
+      replaceFolder: Replace folder
+      replaceResource: Replace resource
+
+    actionButtons:
+      previous: Previous
+      next: Next
+      createFolderInRoot: Create publication
+      createFolder: Create publication here
+      createResource: Create publication here
+      replaceFolder: Replace this folder
+      replaceResource: Replace this resource
+
+    stepTitles:
+      configurePublication: Configure publication
+      createFolder: Destination folder selection
+      createResource: Destination folder selection
+      replaceFolder: Folder to replace selection
+      replaceResource: Resource to replace selection
+
+  fr:
+    catalogs: Catalogues
+    publications: Publications
+    createNewPublication: Créer une nouvelle publication
+
+    actionLabels:
+      createFolderInRoot: Créer un dossier à la racine
+      createFolder: Créer un dossier
+      createResource: Créer une ressource
+      replaceFolder: Écraser un dossier
+      replaceResource: Écraser une ressource
+
+    actionButtons:
+      previous: Précédent
+      next: Suivant
+      createFolderInRoot: Créer la publication
+      createFolder: Créer la publication ici
+      createResource: Créer la publication ici
+      replaceFolder: Écraser ce dossier
+      replaceResource: Écraser cette ressource
+
+    stepTitles:
+      configurePublication: Configuration de la publication
+      createFolder: Sélection du dossier de destination
+      createResource: Sélection du dossier de destination
+      replaceFolder: Sélection du dossier à écraser
+      replaceResource: Sélection de la ressource à écraser
+</i18n>
 
 <script setup lang="ts">
 import type { Capability } from '@data-fair/types-catalogs'
@@ -308,64 +366,6 @@ const vjsfOptions = computed<VjsfOptions>(() => ({
 }))
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    catalogs: Catalogs
-    publications: Publications
-    createNewPublication: Create new publication
-
-    actionLabels:
-      createFolderInRoot: Create folder in root
-      createFolder: Create folder
-      createResource: Create resource
-      replaceFolder: Replace folder
-      replaceResource: Replace resource
-
-    actionButtons:
-      previous: Previous
-      next: Next
-      createFolderInRoot: Create publication
-      createFolder: Create publication here
-      createResource: Create publication here
-      replaceFolder: Replace this folder
-      replaceResource: Replace this resource
-
-    stepTitles:
-      configurePublication: Configure publication
-      createFolder: Destination folder selection
-      createResource: Destination folder selection
-      replaceFolder: Folder to replace selection
-      replaceResource: Resource to replace selection
-
-  fr:
-    catalogs: Catalogues
-    publications: Publications
-    createNewPublication: Créer une nouvelle publication
-
-    actionLabels:
-      createFolderInRoot: Créer un dossier à la racine
-      createFolder: Créer un dossier
-      createResource: Créer une ressource
-      replaceFolder: Écraser un dossier
-      replaceResource: Écraser une ressource
-
-    actionButtons:
-      previous: Précédent
-      next: Suivant
-      createFolderInRoot: Créer la publication
-      createFolder: Créer la publication ici
-      createResource: Créer la publication ici
-      replaceFolder: Écraser ce dossier
-      replaceResource: Écraser cette ressource
-
-    stepTitles:
-      configurePublication: Configuration de la publication
-      createFolder: Sélection du dossier de destination
-      createResource: Sélection du dossier de destination
-      replaceFolder: Sélection du dossier à écraser
-      replaceResource: Sélection de la ressource à écraser
-</i18n>
 
 <style scoped>
 </style>
