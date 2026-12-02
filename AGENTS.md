@@ -87,7 +87,8 @@ npx playwright test path/to/file  # a specific file
 ```
 
 Tests are organized under `tests/features/<topic>/<name>.{unit,api,e2e}.spec.ts`; api and e2e
-specs import `test` / `expect` from `tests/fixtures/login.ts`. The `state-setup` project
+specs import `test` / `expect` from `tests/fixtures/login.ts`, a thin wrapper over the shared
+login helper `@data-fair/lib-node/playwright-login.js`. The `state-setup` project
 checks that the dev API is up, `e2e-warmup` visits every UI route once so a cold vite transforms them before the e2e tests;
 dependency discovery is off, so a blank page there with a module named in the console means a
 commonjs dependency is missing from `optimizeDeps.include` in `ui/vite.config.ts` (use the
