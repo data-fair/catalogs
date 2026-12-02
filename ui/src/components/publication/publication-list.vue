@@ -47,6 +47,19 @@
   </template>
 </template>
 
+<i18n lang="yaml">
+  en:
+    nbPublications: 'No publications | 1 publication | {count} publications'
+    noPublicationsFromDataset: This dataset is not yet published on any catalog
+    noPublicationsFromCatalog: This catalog does not contain any publication yet
+
+  fr:
+    nbPublications: 'Aucune publication | 1 publication | {count} publications'
+    noPublicationsFromDataset: Ce jeu de données n'est publié sur aucun catalogue
+    noPublicationsFromCatalog: Ce catalogue ne contient pas encore de publications
+
+</i18n>
+
 <script setup lang="ts">
 
 // Used to filter the publications
@@ -62,19 +75,6 @@ const { t } = useI18n()
 const publicationsStore = providePublicationsStore(catalogId, dataFairDatasetId)
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    nbPublications: 'No publications | 1 publication | {count} publications'
-    noPublicationsFromDataset: This dataset is not yet published on any catalog
-    noPublicationsFromCatalog: This catalog does not contain any publication yet
-
-  fr:
-    nbPublications: 'Aucune publication | 1 publication | {count} publications'
-    noPublicationsFromDataset: Ce jeu de données n'est publié sur aucun catalogue
-    noPublicationsFromCatalog: Ce catalogue ne contient pas encore de publications
-
-</i18n>
 
 <style scoped>
 </style>

@@ -1,8 +1,8 @@
 <template>
   <v-container
     v-if="imp"
-    data-iframe-height
     style="min-height:500px"
+    data-iframe-height
   >
     <df-section-tabs
       id="import"
@@ -16,19 +16,19 @@
         #actions
       >
         <v-btn
+          :disabled="save.loading.value"
           color="warning"
           variant="tonal"
-          :disabled="save.loading.value"
           @click="resetEdit"
         >
           {{ t('cancel') }}
         </v-btn>
         <v-btn
+          :disabled="!valid"
+          :loading="save.loading.value"
           class="ml-2"
           color="accent"
           variant="flat"
-          :disabled="!valid"
-          :loading="save.loading.value"
           @click="save.execute()"
         >
           {{ t('save') }}
@@ -38,8 +38,8 @@
       <template #windows>
         <v-tabs-window-item value="logs">
           <logs
-            type="import"
             :item="imp"
+            type="import"
           />
         </v-tabs-window-item>
 
@@ -60,9 +60,9 @@
                 v-model="editImport"
                 :schema="importSchema"
                 :options="vjsfOptions"
+                :sub-agent="true"
                 data-title="Import configuration"
                 prefix-name="importConfig_"
-                :sub-agent="true"
               >
                 <template #scheduling-summary="{ node }">
                   {{ t(`frequency.${node.data.type}`) }}
@@ -81,6 +81,43 @@
     </navigation-right>
   </v-container>
 </template>
+
+<i18n lang="yaml">
+  en:
+    cancel: Cancel
+    catalogs: Catalogs
+    errorSavingImport: Error while saving the import
+    frequency:
+      daily: Every day,
+      hourly: ''
+      monthly: Every month,
+      weekly: Every week,
+    importSaved: Import configuration saved!
+    imports: Imports
+    save: Save
+    tab:
+      configuration: Import configuration
+      logs: Execution log
+    timezone: 'Timezone:'
+
+  fr:
+    cancel: Annuler
+    catalogs: Catalogues
+    errorSavingImport: Erreur lors de la modification de l'import
+    frequency:
+      daily: Tous les jours,
+      hourly: ''
+      monthly: Tous les mois,
+      weekly: Toutes les semaines,
+    importSaved: Configuration de l'import enregistrée !
+    imports: Imports
+    save: Enregistrer
+    tab:
+      configuration: Configuration de l'import
+      logs: Journal d'exécution
+    timezone: 'Fuseau horaire :'
+
+</i18n>
 
 <script setup lang="ts">
 import type { Log } from '@data-fair/types-catalogs'
@@ -244,43 +281,6 @@ const vjsfOptions = computed<VjsfOptions>(() => ({
 }))
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    cancel: Cancel
-    catalogs: Catalogs
-    errorSavingImport: Error while saving the import
-    frequency:
-      daily: Every day,
-      hourly: ''
-      monthly: Every month,
-      weekly: Every week,
-    importSaved: Import configuration saved!
-    imports: Imports
-    save: Save
-    tab:
-      configuration: Import configuration
-      logs: Execution log
-    timezone: 'Timezone:'
-
-  fr:
-    cancel: Annuler
-    catalogs: Catalogues
-    errorSavingImport: Erreur lors de la modification de l'import
-    frequency:
-      daily: Tous les jours,
-      hourly: ''
-      monthly: Tous les mois,
-      weekly: Toutes les semaines,
-    importSaved: Configuration de l'import enregistrée !
-    imports: Imports
-    save: Enregistrer
-    tab:
-      configuration: Configuration de l'import
-      logs: Journal d'exécution
-    timezone: 'Fuseau horaire :'
-
-</i18n>
 
 <style scoped>
 </style>

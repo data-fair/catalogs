@@ -13,20 +13,20 @@
       >
         {{ log.msg }} ({{ (log.progress || 0) }} / {{ log.total }})
         <v-progress-linear
-          rounded
           :color="taskColor(log)"
           :indeterminate="!log.progress || !log.total"
           :model-value="log.total ? ((log.progress || 0) / log.total) * 100 : 0"
+          rounded
         />
       </span>
       <v-spacer />
       <v-btn
         v-if="isSuperadmin && hasExtra"
+        :append-icon="expanded ? mdiChevronUp : mdiChevronDown"
         class="align-self-center"
         variant="text"
         size="small"
         color="admin"
-        :append-icon="expanded ? mdiChevronUp : mdiChevronDown"
         @click="expanded = !expanded"
       >
         {{ t('viewExtra') }}
@@ -59,6 +59,18 @@
   </div>
 </template>
 
+<i18n lang="yaml">
+en:
+  viewExtra: View extra
+  copy: Copy
+  extraCopied: Extra copied to clipboard
+
+fr:
+  viewExtra: Voir l'extra
+  copy: Copier
+  extraCopied: Extra copié dans le presse-papier
+</i18n>
+
 <script setup lang="ts">
 import type { Log } from '@data-fair/types-catalogs'
 
@@ -88,18 +100,6 @@ const taskColor = (log: Log) => {
 
 const formatDate = (date: string) => dayjs(date).format('lll')
 </script>
-
-<i18n lang="yaml">
-en:
-  viewExtra: View extra
-  copy: Copy
-  extraCopied: Extra copied to clipboard
-
-fr:
-  viewExtra: Voir l'extra
-  copy: Copier
-  extraCopied: Extra copié dans le presse-papier
-</i18n>
 
 <style scoped>
 </style>

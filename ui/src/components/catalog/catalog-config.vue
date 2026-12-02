@@ -13,9 +13,9 @@
         v-model="editCatalog"
         :schema="catalogSchema"
         :options="vjsfOptions"
+        :sub-agent="true"
         data-title="Catalog configuration"
         prefix-name="catalogConfig_"
-        :sub-agent="true"
       >
         <template #activity>
           <catalog-activity />
@@ -24,6 +24,13 @@
     </v-form>
   </v-defaults-provider>
 </template>
+
+<i18n lang="yaml">
+  en:
+    configuration: Configuration
+  fr:
+    configuration: Configuration
+</i18n>
 
 <script setup lang="ts">
 import type { Catalog } from '#api/types'
@@ -66,13 +73,6 @@ const vjsfOptions = computed<VjsfOptions>(() => ({
 }))
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    configuration: Configuration
-  fr:
-    configuration: Configuration
-</i18n>
 
 <style scoped>
 </style>

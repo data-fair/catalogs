@@ -1,7 +1,7 @@
 <template>
   <v-card
-    class="h-100 d-flex flex-column"
     :to="`/catalogs/${ catalog._id }` + ($route.query.showAll ? `?showAll=${$route.query.showAll}` : '')"
+    class="h-100 d-flex flex-column"
   >
     <v-card-item class="text-primary">
       <!-- Plugin thumbnail -->
@@ -95,6 +95,23 @@
   </v-card>
 </template>
 
+<i18n lang="yaml">
+  en:
+    deleted: Deleted
+    imports: 'No import | {count} import | {count} imports'
+    publications: 'No publication | {count} publication | {count} publications'
+    importsError: '{count} import in error | {count} imports in error'
+    publicationsError: '{count} publication in error | {count} publications in error'
+
+  fr:
+    deleted: Supprimé
+    imports: 'Aucun import | {count} import | {count} imports'
+    publications: 'Aucune publication | {count} publication | {count} publications'
+    importsError: '{count} import en erreur | {count} imports en erreur'
+    publicationsError: '{count} publication en erreur | {count} publications en erreur'
+
+</i18n>
+
 <script setup lang="ts">
 import type { CatalogsGetRes } from '#api/doc'
 import ownerAvatar from '@data-fair/lib-vuetify/owner-avatar.vue'
@@ -117,23 +134,6 @@ const thumbnailUrl = computed(() => {
 })
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    deleted: Deleted
-    imports: 'No import | {count} import | {count} imports'
-    publications: 'No publication | {count} publication | {count} publications'
-    importsError: '{count} import in error | {count} imports in error'
-    publicationsError: '{count} publication in error | {count} publications in error'
-
-  fr:
-    deleted: Supprimé
-    imports: 'Aucun import | {count} import | {count} imports'
-    publications: 'Aucune publication | {count} publication | {count} publications'
-    importsError: '{count} import en erreur | {count} imports en erreur'
-    publicationsError: '{count} publication en erreur | {count} publications en erreur'
-
-</i18n>
 
 <style scoped>
 </style>

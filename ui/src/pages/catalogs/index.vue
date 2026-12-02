@@ -5,8 +5,8 @@
   />
   <v-container
     v-else
-    data-iframe-height
     style="min-height:500px"
+    data-iframe-height
   >
     <!-- Skeleton loader-->
     <v-row
@@ -39,8 +39,8 @@
     <!-- No catalogs displayed (filters) -->
     <df-layout-empty-state
       v-else-if="!displayCatalogs.length"
-      has-search
       :no-result-text="t('noCatalogsDisplayed')"
+      has-search
     />
     <!-- List of catalogs -->
     <template v-else>
@@ -73,6 +73,20 @@
     </navigation-right>
   </v-container>
 </template>
+
+<i18n lang="yaml">
+  en:
+    catalogDisplayed: No catalogs | {displayed}/{count} catalog displayed | {displayed}/{count} catalogs displayed
+    createCatalog: Create a catalog
+    noCatalogsCreated: You haven't created any catalogs yet.
+    noCatalogsDisplayed: No results match the search criteria.
+  fr:
+    catalogDisplayed: Aucun catalogue | {displayed}/{count} catalogue affiché | {displayed}/{count} catalogues affichés
+    createCatalog: Créer un catalogue
+    noCatalogsCreated: Vous n'avez pas encore créé de catalogue.
+    noCatalogsDisplayed: Aucun résultat ne correspond aux critères de recherche.
+
+</i18n>
 
 <script setup lang="ts">
 import type { CatalogsGetRes } from '#api/doc'
@@ -139,20 +153,6 @@ watch(
 )
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    catalogDisplayed: No catalogs | {displayed}/{count} catalog displayed | {displayed}/{count} catalogs displayed
-    createCatalog: Create a catalog
-    noCatalogsCreated: You haven't created any catalogs yet.
-    noCatalogsDisplayed: No results match the search criteria.
-  fr:
-    catalogDisplayed: Aucun catalogue | {displayed}/{count} catalogue affiché | {displayed}/{count} catalogues affichés
-    createCatalog: Créer un catalogue
-    noCatalogsCreated: Vous n'avez pas encore créé de catalogue.
-    noCatalogsDisplayed: Aucun résultat ne correspond aux critères de recherche.
-
-</i18n>
 
 <style scoped>
 </style>

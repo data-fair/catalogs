@@ -7,8 +7,8 @@
   >
     <template #prepend>
       <v-icon
-        color="primary"
         :icon="mdiOpenInNew"
+        color="primary"
       />
     </template>
     {{ t('viewDataset') }}
@@ -22,8 +22,8 @@
   >
     <template #prepend>
       <v-icon
-        color="primary"
         :icon="mdiOpenInNew"
+        color="primary"
       />
     </template>
     {{ t('viewRemoteResource') }}
@@ -40,8 +40,8 @@
       <v-list-item v-bind="props">
         <template #prepend>
           <v-icon
-            color="primary"
             :icon="mdiBell"
+            color="primary"
           />
         </template>
         {{ t('notifications') }}
@@ -68,8 +68,8 @@
       >
         <template #prepend>
           <v-icon
-            color="warning"
             :icon="mdiDownload"
+            color="warning"
           />
         </template>
       </v-list-item>
@@ -90,9 +90,9 @@
           {{ t('no') }}
         </v-btn>
         <v-btn
+          :loading="reImport.loading.value"
           color="warning"
           variant="flat"
-          :loading="reImport.loading.value"
           @click="reImport.execute()"
         >
           {{ t('yes') }}
@@ -115,8 +115,8 @@
       >
         <template #prepend>
           <v-icon
-            color="warning"
             :icon="mdiDelete"
+            color="warning"
           />
         </template>
       </v-list-item>
@@ -129,10 +129,10 @@
         {{ t('deleteImportConfirm') }}
         <v-checkbox
           v-model="deleteImportedDataset"
+          :label="t('deleteImportedDataset')"
           base-color="warning"
           color="warning"
           hide-details
-          :label="t('deleteImportedDataset')"
         />
       </v-card-text>
       <v-card-actions>
@@ -144,9 +144,9 @@
           {{ t('no') }}
         </v-btn>
         <v-btn
+          :loading="deleteImport.loading.value"
           color="warning"
           variant="flat"
-          :loading="deleteImport.loading.value"
           @click="deleteImport.execute()"
         >
           {{ t('yes') }}
@@ -155,6 +155,37 @@
     </v-card>
   </v-menu>
 </template>
+
+<i18n lang="yaml">
+  en:
+    deleteImport: 'Delete Import'
+    deleteImportConfirm: 'Are you sure you want to delete this import?'
+    deleteImportError: 'Error deleting import'
+    deleteImportedDataset: 'Delete also imported dataset'
+    importError: An import failed.
+    no: 'No'
+    notifications: Notifications
+    reImport: 'Re-import'
+    reImportConfirm: 'Are you sure you want to re-import this resource? The already imported data will be overwritten.'
+    viewDataset: 'View imported dataset'
+    viewRemoteResource: 'View remote resource'
+    yes: 'Yes'
+
+  fr:
+    deleteImport: "Supprimer l'import"
+    deleteImportConfirm: "Êtes-vous sûr de vouloir supprimer cet import ?"
+    deleteImportError: 'Erreur lors de la demande de suppression'
+    deleteImportedDataset: 'Supprimer également le jeu de données importé'
+    importError: Un import a échoué.
+    no: 'Non'
+    notifications: Notifications
+    reImport: 'Re-importer'
+    reImportConfirm: 'Êtes-vous sûr de vouloir réimporter cette ressource ? Les données déjà importées seront écrasées.'
+    viewDataset: 'Voir le jeu de données importé'
+    viewRemoteResource: 'Voir la source des données'
+    yes: 'Oui'
+
+</i18n>
 
 <script setup lang="ts">
 import type { Import } from '#api/types'
@@ -218,37 +249,6 @@ const reImport = useAsyncAction(
 const loading = computed(() => deleteImport.loading.value || reImport.loading.value || imp.status === 'running' || imp.status === 'waiting')
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    deleteImport: 'Delete Import'
-    deleteImportConfirm: 'Are you sure you want to delete this import?'
-    deleteImportError: 'Error deleting import'
-    deleteImportedDataset: 'Delete also imported dataset'
-    importError: An import failed.
-    no: 'No'
-    notifications: Notifications
-    reImport: 'Re-import'
-    reImportConfirm: 'Are you sure you want to re-import this resource? The already imported data will be overwritten.'
-    viewDataset: 'View imported dataset'
-    viewRemoteResource: 'View remote resource'
-    yes: 'Yes'
-
-  fr:
-    deleteImport: "Supprimer l'import"
-    deleteImportConfirm: "Êtes-vous sûr de vouloir supprimer cet import ?"
-    deleteImportError: 'Erreur lors de la demande de suppression'
-    deleteImportedDataset: 'Supprimer également le jeu de données importé'
-    importError: Un import a échoué.
-    no: 'Non'
-    notifications: Notifications
-    reImport: 'Re-importer'
-    reImportConfirm: 'Êtes-vous sûr de vouloir réimporter cette ressource ? Les données déjà importées seront écrasées.'
-    viewDataset: 'Voir le jeu de données importé'
-    viewRemoteResource: 'Voir la source des données'
-    yes: 'Oui'
-
-</i18n>
 
 <style scoped>
 </style>

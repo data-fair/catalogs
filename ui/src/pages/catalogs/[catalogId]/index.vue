@@ -2,31 +2,31 @@
   <df-layout-fetch-error
     v-if="catalogFetch.error.value"
     :error="catalogFetch.error.value"
-    back-to="/catalogs"
     :back-label="t('backToCatalogs')"
+    back-to="/catalogs"
   />
 
   <df-layout-fetch-error
     v-else-if="pluginFetch.error.value"
     :error="pluginFetch.error.value"
-    back-to="/catalogs"
     :back-label="t('backToCatalogs')"
+    back-to="/catalogs"
   >
     <template #actions>
       <v-btn
         v-if="session.state.user.adminMode"
+        :prepend-icon="mdiDelete"
         color="warning"
         variant="flat"
-        :prepend-icon="mdiDelete"
         @click="deleteCatalog.execute()"
       >
         {{ t('delete') }}
       </v-btn>
       <v-btn
+        :prepend-icon="mdiChevronLeft"
         color="primary"
         variant="flat"
         to="/catalogs"
-        :prepend-icon="mdiChevronLeft"
       >
         {{ t('backToCatalogs') }}
       </v-btn>
@@ -35,36 +35,36 @@
 
   <v-container
     v-else-if="catalog"
-    data-iframe-height
     style="min-height:500px"
+    data-iframe-height
   >
     <df-section-tabs
       v-if="tabs.length"
       id="catalog"
       v-model="activeTab"
-      class="mt-4"
       :title="catalog.title"
       :src="assetsUrl"
       :tabs="tabs"
+      class="mt-4"
     >
       <template
         v-if="hasDiff"
         #actions
       >
         <v-btn
+          :disabled="save.loading.value"
           color="warning"
           variant="tonal"
-          :disabled="save.loading.value"
           @click="resetEdit"
         >
           {{ t('cancel') }}
         </v-btn>
         <v-btn
+          :disabled="!valid"
+          :loading="save.loading.value"
           class="ml-2"
           color="accent"
           variant="flat"
-          :disabled="!valid"
-          :loading="save.loading.value"
           @click="save.execute()"
         >
           {{ t('save') }}
@@ -100,6 +100,43 @@
     </navigation-right>
   </v-container>
 </template>
+
+<i18n lang="yaml">
+  en:
+    agentListItems: List the imports or publications
+    agentOpenItem: Open an import or publication
+    agentOpenWizard: Open an import or publication wizard
+    backToCatalogs: Back to catalogs
+    cancel: Cancel
+    catalogDeleted: Catalog deleted!
+    catalogSaved: Configuration saved!
+    catalogs: Catalogs
+    delete: Delete Catalog
+    errorDeletingCatalog: Error deleting the catalog.
+    errorSavingCatalog: Error while saving the catalog
+    save: Save
+    tab:
+      configuration: Configuration
+      imports: Imports
+      publications: Publications
+  fr:
+    agentListItems: Lister les imports ou les publications
+    agentOpenItem: Ouvrir un import ou une publication
+    agentOpenWizard: Ouvrir un assistant d'import ou de publication
+    backToCatalogs: Retour aux catalogues
+    cancel: Annuler
+    catalogDeleted: Catalogue supprimé !
+    catalogSaved: Configuration enregistrée !
+    catalogs: Catalogues
+    delete: Supprimer le catalogue
+    errorDeletingCatalog: Erreur lors de la suppression du catalogue.
+    errorSavingCatalog: Erreur lors de la modification du catalogue
+    save: Enregistrer
+    tab:
+      configuration: Configuration
+      imports: Imports
+      publications: Publications
+</i18n>
 
 <script setup lang="ts">
 import type { Catalog } from '#api/types'
@@ -291,43 +328,6 @@ const assetsUrl = computed(() => {
   return new URL('~/assets/www.svg', import.meta.url).href
 })
 </script>
-
-<i18n lang="yaml">
-  en:
-    agentListItems: List the imports or publications
-    agentOpenItem: Open an import or publication
-    agentOpenWizard: Open an import or publication wizard
-    backToCatalogs: Back to catalogs
-    cancel: Cancel
-    catalogDeleted: Catalog deleted!
-    catalogSaved: Configuration saved!
-    catalogs: Catalogs
-    delete: Delete Catalog
-    errorDeletingCatalog: Error deleting the catalog.
-    errorSavingCatalog: Error while saving the catalog
-    save: Save
-    tab:
-      configuration: Configuration
-      imports: Imports
-      publications: Publications
-  fr:
-    agentListItems: Lister les imports ou les publications
-    agentOpenItem: Ouvrir un import ou une publication
-    agentOpenWizard: Ouvrir un assistant d'import ou de publication
-    backToCatalogs: Retour aux catalogues
-    cancel: Annuler
-    catalogDeleted: Catalogue supprimé !
-    catalogSaved: Configuration enregistrée !
-    catalogs: Catalogues
-    delete: Supprimer le catalogue
-    errorDeletingCatalog: Erreur lors de la suppression du catalogue.
-    errorSavingCatalog: Erreur lors de la modification du catalogue
-    save: Enregistrer
-    tab:
-      configuration: Configuration
-      imports: Imports
-      publications: Publications
-</i18n>
 
 <style scoped>
 </style>

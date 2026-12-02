@@ -1,8 +1,8 @@
 <template>
   <v-container
     v-if="publication"
-    data-iframe-height
     style="min-height:500px"
+    data-iframe-height
   >
     <df-section-tabs
       id="publication"
@@ -14,8 +14,8 @@
       <template #windows>
         <v-tabs-window-item value="logs">
           <logs
-            type="publication"
             :item="publication"
+            type="publication"
           />
         </v-tabs-window-item>
       </template>
@@ -26,6 +26,21 @@
     </navigation-right>
   </v-container>
 </template>
+
+<i18n lang="yaml">
+en:
+  catalogs: Catalogs
+  publications: Publications
+  tab:
+    logs: Execution log
+
+fr:
+  catalogs: Catalogues
+  publications: Publications
+  tab:
+    logs: Journal d'exécution
+
+</i18n>
 
 <script setup lang="ts">
 import type { Log } from '@data-fair/types-catalogs'
@@ -94,21 +109,6 @@ useAgentPage({
 })
 
 </script>
-
-<i18n lang="yaml">
-en:
-  catalogs: Catalogs
-  publications: Publications
-  tab:
-    logs: Execution log
-
-fr:
-  catalogs: Catalogues
-  publications: Publications
-  tab:
-    logs: Journal d'exécution
-
-</i18n>
 
 <style scoped>
 </style>
