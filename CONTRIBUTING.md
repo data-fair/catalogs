@@ -70,7 +70,7 @@ what those accounts own; dev data under other accounts is left untouched.
 
 *Note : the snippets below use `http://localhost:5800` as the Data Fair URL (`NGINX_PORT` of `.env`).*
 
-A. Congifure the publication site
+A. Configure the publication site
 
 You can configure the publication site for each organization on which you want to run your tests.
 
