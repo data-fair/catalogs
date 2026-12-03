@@ -88,6 +88,7 @@
     catalogs: Catalogs
     errorSavingImport: Error while saving the import
     frequency:
+      annual: Every year,
       daily: Every day,
       hourly: ''
       monthly: Every month,
@@ -105,6 +106,7 @@
     catalogs: Catalogues
     errorSavingImport: Erreur lors de la modification de l'import
     frequency:
+      annual: Tous les ans,
       daily: Tous les jours,
       hourly: ''
       monthly: Tous les mois,
