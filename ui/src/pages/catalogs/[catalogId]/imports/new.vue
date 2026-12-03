@@ -132,6 +132,7 @@
       link: this import
       textEnd: ". If you overwrite this dataset, the existing import will be deleted."
     frequency:
+      annual: Every year,
       daily: Every day,
       hourly: ''
       monthly: Every month,
@@ -154,6 +155,7 @@
       link: cet import
       textEnd: ". Si vous écrasez ce jeu de données, l'import existant sera supprimé."
     frequency:
+      annual: Tous les ans,
       daily: Tous les jours,
       hourly: ''
       monthly: Tous les mois,

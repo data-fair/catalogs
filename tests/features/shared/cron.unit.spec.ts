@@ -27,6 +27,13 @@ test.describe('toCRON', () => {
     const lastDay = { minute: 30, hour: 6, lastDayOfMonth: true, month: '*', dayOfWeek: '*' } as any
     expect(toCRON(lastDay)).toBe('30 6 L * *')
   })
+
+  test('builds an annual cron and finds its next date', () => {
+    const annual = { type: 'annual', minute: 0, hour: 6, dayOfMonth: 15, month: '3', dayOfWeek: '*', timeZone: 'UTC' } as any
+    expect(toCRON(annual)).toBe('0 6 15 3 *')
+    const next = new Date(getNextImportDate([annual])!)
+    expect([next.getUTCMonth(), next.getUTCDate(), next.getUTCHours()]).toEqual([2, 15, 6])
+  })
 })
 
 test.describe('getNextImportDate', () => {
