@@ -7,8 +7,8 @@
   >
     <template #prepend>
       <v-icon
-        color="primary"
         :icon="mdiOpenInNew"
+        color="primary"
       />
     </template>
     {{ t('viewPublication') }}
@@ -22,8 +22,8 @@
   >
     <template #prepend>
       <v-icon
-        color="primary"
         :icon="mdiOpenInNew"
+        color="primary"
       />
     </template>
     {{ t('viewSourceDataset') }}
@@ -40,8 +40,8 @@
       <v-list-item v-bind="props">
         <template #prepend>
           <v-icon
-            color="primary"
             :icon="mdiBell"
+            color="primary"
           />
         </template>
         {{ t('notifications') }}
@@ -68,8 +68,8 @@
       >
         <template #prepend>
           <v-icon
-            color="warning"
             :icon="mdiUpload"
+            color="warning"
           />
         </template>
       </v-list-item>
@@ -90,9 +90,9 @@
           {{ t('no') }}
         </v-btn>
         <v-btn
+          :loading="rePublish.loading.value"
           color="warning"
           variant="flat"
-          :loading="rePublish.loading.value"
           @click="rePublish.execute()"
         >
           {{ t('yes') }}
@@ -114,8 +114,8 @@
       >
         <template #prepend>
           <v-icon
-            color="warning"
             :icon="mdiDelete"
+            color="warning"
           />
         </template>
         {{ t('deletePublication') }}
@@ -175,9 +175,9 @@
           {{ t('no') }}
         </v-btn>
         <v-btn
+          :loading="deletePublication.loading.value"
           color="warning"
           variant="flat"
-          :loading="deletePublication.loading.value"
           @click="deletePublication.execute()"
         >
           {{ t('yes') }}
@@ -186,6 +186,49 @@
     </v-card>
   </v-menu>
 </template>
+
+<i18n lang="yaml">
+en:
+  createPublicationError: 'Error recreating publication'
+  deletePublicationConfirm: 'What do you want to do with the publication on the remote catalog ?'
+  deletePublication: 'Delete Publication'
+  deleteRemotePublication: 'Also delete the publication on the remote catalog'
+  deleteRemotePublicationNote: '(The publication will be deleted in both DataFair and the remote catalog.)'
+  deletePublicationError: 'Error deleting publication'
+  error: 'Error'
+  keepRemotePublication: 'Keep the publication on the remote catalog'
+  keepRemotePublicationNote: '(Only the synchronization link between the dataset and the remote catalog will be removed. The publication will remain accessible on the catalog.)'
+  lastPublicationDate: 'Last Publication Date'
+  no: 'No'
+  notifications: Notifications
+  rePublish: 'Re-Publish'
+  rePublishConfirm: 'Are you sure you want to re-publish this dataset? The remote dataset will be overwritten.'
+  publicationError: A publication failed.
+  viewPublication: 'View Publication'
+  viewSourceDataset: 'View Source Dataset'
+  yes: 'Yes'
+
+fr:
+  createPublicationError: 'Erreur lors de la republication'
+  deletePublicationConfirm: 'Que souhaitez-vous faire pour la publication sur le catalogue distant ?'
+  deletePublication: 'Supprimer la publication'
+  deletePublicationError: 'Erreur lors de la demande de suppression'
+  deleteRemotePublication: 'Supprimer aussi la publication sur le catalogue distant'
+  deleteRemotePublicationNote: '(La publication sera supprimée à la fois dans DataFair et sur le catalogue distant.)'
+  error: 'Erreur'
+  keepRemotePublication: 'Conserver la publication sur le catalogue distant'
+  keepRemotePublicationNote: '(Seul le lien de synchronisation entre le jeu de données et le catalogue distant sera supprimé. La publication restera accessible sur le catalogue.)'
+  lastPublicationDate: 'Date de la dernière publication'
+  no: 'Non'
+  notifications: Notifications
+  rePublish: 'Re-publier'
+  rePublishConfirm: 'Êtes-vous sûr de vouloir republier ce jeu de données ? Le jeu de données distant sera écrasé.'
+  publicationError: Une publication a échoué.
+  viewPublication: 'Voir la publication'
+  viewSourceDataset: 'Voir le jeu de données source'
+  yes: 'Oui'
+
+</i18n>
 
 <script setup lang="ts">
 import type { Publication } from '#api/types'
@@ -247,46 +290,3 @@ const rePublish = useAsyncAction(
 const loading = computed(() => deletePublication.loading.value || rePublish.loading.value || publication.status === 'running' || publication.status === 'waiting')
 
 </script>
-
-<i18n lang="yaml">
-en:
-  createPublicationError: 'Error recreating publication'
-  deletePublicationConfirm: 'What do you want to do with the publication on the remote catalog ?'
-  deletePublication: 'Delete Publication'
-  deleteRemotePublication: 'Also delete the publication on the remote catalog'
-  deleteRemotePublicationNote: '(The publication will be deleted in both DataFair and the remote catalog.)'
-  deletePublicationError: 'Error deleting publication'
-  error: 'Error'
-  keepRemotePublication: 'Keep the publication on the remote catalog'
-  keepRemotePublicationNote: '(Only the synchronization link between the dataset and the remote catalog will be removed. The publication will remain accessible on the catalog.)'
-  lastPublicationDate: 'Last Publication Date'
-  no: 'No'
-  notifications: Notifications
-  rePublish: 'Re-Publish'
-  rePublishConfirm: 'Are you sure you want to re-publish this dataset? The remote dataset will be overwritten.'
-  publicationError: A publication failed.
-  viewPublication: 'View Publication'
-  viewSourceDataset: 'View Source Dataset'
-  yes: 'Yes'
-
-fr:
-  createPublicationError: 'Erreur lors de la republication'
-  deletePublicationConfirm: 'Que souhaitez-vous faire pour la publication sur le catalogue distant ?'
-  deletePublication: 'Supprimer la publication'
-  deletePublicationError: 'Erreur lors de la demande de suppression'
-  deleteRemotePublication: 'Supprimer aussi la publication sur le catalogue distant'
-  deleteRemotePublicationNote: '(La publication sera supprimée à la fois dans DataFair et sur le catalogue distant.)'
-  error: 'Erreur'
-  keepRemotePublication: 'Conserver la publication sur le catalogue distant'
-  keepRemotePublicationNote: '(Seul le lien de synchronisation entre le jeu de données et le catalogue distant sera supprimé. La publication restera accessible sur le catalogue.)'
-  lastPublicationDate: 'Date de la dernière publication'
-  no: 'Non'
-  notifications: Notifications
-  rePublish: 'Re-publier'
-  rePublishConfirm: 'Êtes-vous sûr de vouloir republier ce jeu de données ? Le jeu de données distant sera écrasé.'
-  publicationError: Une publication a échoué.
-  viewPublication: 'Voir la publication'
-  viewSourceDataset: 'Voir le jeu de données source'
-  yes: 'Oui'
-
-</i18n>

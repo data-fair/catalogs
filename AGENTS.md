@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-`@data-fair/catalogs` is a sister service of `data-fair`. It imports datasets from external
+`@data-fair/catalogs` is a service of Data Fair, the open-source data platform, alongside its core service `data-fair`. It imports datasets from external
 catalogs into a running `data-fair` instance and publishes `data-fair` datasets to those
 catalogs, through NPM-installable plugins. The project is a monorepo with four workspaces:
 
@@ -30,11 +30,7 @@ never overwritten. Production names (`MONGO_URL`, `PRIVATE_DIRECTORY_URL`, `PRIV
 `worker/config/development.mjs`. Without the `events` profile, the api and the worker log a failure per pushed
 event; an empty `EVENTS_PORT` (when another environment provides the containers) turns the integration off.
 
-- Read the logs before restarting: nodemon (api, worker) and vite (ui) already reload on file changes.
-- Do not start, stop or restart the dev processes or containers of the user: ask.
-- Never `npm ci` / `npm install` while the env runs.
-- If a service is down, do not try to fix the infrastructure: read its logs (`dev/logs/`, or
-  `docker compose logs <service>` for a container) and report the problem to the user with the relevant lines.
+nodemon (api, worker) and vite (ui) reload on file changes.
 
 The dev environment also serves as the test environment: the Playwright test suite hits the
 running dev API, dev worker and dev UI. There is no separate test server.
@@ -91,7 +87,8 @@ npx playwright test path/to/file  # a specific file
 ```
 
 Tests are organized under `tests/features/<topic>/<name>.{unit,api,e2e}.spec.ts`; api and e2e
-specs import `test` / `expect` from `tests/fixtures/login.ts`. The `state-setup` project
+specs import `test` / `expect` from `tests/fixtures/login.ts`, a thin wrapper over the shared
+login helper `@data-fair/lib-node/playwright-login.js`. The `state-setup` project
 checks that the dev API is up, `e2e-warmup` visits every UI route once so a cold vite transforms them before the e2e tests;
 dependency discovery is off, so a blank page there with a module named in the console means a
 commonjs dependency is missing from `optimizeDeps.include` in `ui/vite.config.ts` (use the
@@ -100,18 +97,14 @@ worker logs (`dev/logs/`) are attached to the trace (`npx playwright show-trace 
 per-test durations of the last run are in `dev/logs/test-timings.json`. Keep the 30 s test
 timeout (hooks included): a heavy spec calls `test.slow()`.
 
-Quality gates:
+Quality gates: `npm run lint` on commit; on push (`dev/pre-push.sh`) the type check, the unit
+tests, the `@smoke` api/e2e tests and the api/e2e spec files changed since `origin/master`; on a
+pull request and a release tag (`reuse-quality.yml`) lint, types, UI build, audit and the whole
+suite. No nightly: the suite is small. `npm run quality` runs the full gate locally.
 
-| When | What |
-|---|---|
-| commit (`.husky/pre-commit`) | `npm run lint` |
-| push (`.husky/pre-push` → `dev/pre-push.sh`) | type check, unit tests, the `@smoke` api/e2e tests, and the api/e2e spec files changed since `origin/master` |
-| pull request, release tag (`reuse-quality.yml`) | lint, types, UI build, audit, and the whole unit/api/e2e suite (no nightly: the suite is small) |
-
-`@smoke` (`test('...', { tag: '@smoke' }, ...)`) marks a few fast tests over the core flows
-(catalog CRUD, import, publication, plugin resolution, list page, configuration edition,
-plugin picker). Tag a test only if it is fast and covers a path many features depend on.
-When iterating, run only the related test cases; `npm run quality` runs the full gate locally.
+The `@smoke` set (`test('...', { tag: '@smoke' }, ...)`) covers catalog CRUD, import,
+publication, plugin resolution, the list page, configuration edition and the plugin picker.
+When iterating, run only the related test cases.
 
 ### AI assistant
 

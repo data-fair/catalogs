@@ -43,6 +43,17 @@
   </template>
 </template>
 
+<i18n lang="yaml">
+  en:
+    nbImports: '{count} import | {count} imports'
+    noImports: This catalog does not contain any imports
+
+  fr:
+    nbImports: '{count} import | {count} imports'
+    noImports: Ce catalogue ne contient pas encore d'import
+
+</i18n>
+
 <script setup lang="ts">
 import type { Import } from '#api/types'
 
@@ -60,17 +71,6 @@ const importsFetch = useFetch<{ results: Import[], count: number }>(`${$apiPath}
 })
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    nbImports: '{count} import | {count} imports'
-    noImports: This catalog does not contain any imports
-
-  fr:
-    nbImports: '{count} import | {count} imports'
-    noImports: Ce catalogue ne contient pas encore d'import
-
-</i18n>
 
 <style scoped>
 :deep(.v-expansion-panel-text__wrapper) {

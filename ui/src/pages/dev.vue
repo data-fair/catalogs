@@ -27,8 +27,8 @@
     <v-toolbar-items>
       <v-btn
         v-if="!session.state.user?.adminMode"
-        variant="text"
         :href="url"
+        variant="text"
         color="admin"
       >
         Se connecter (Super Admin)

@@ -2,14 +2,14 @@
   <df-layout-fetch-error
     v-if="session.state.accountRole !== 'admin' && !session.state.user.adminMode"
     :error="{ statusCode: 403 }"
-    back-to="/catalogs"
     :back-label="t('catalogs')"
+    back-to="/catalogs"
   />
   <v-container
     v-else
-    data-iframe-height
     style="min-height:800px"
     class="pa-0"
+    data-iframe-height
     fluid
   >
     <v-stepper
@@ -20,26 +20,26 @@
       <v-stepper-header>
         <v-stepper-item
           :title="t('selectCatalogType')"
-          value="1"
           :color="step === '1' ? 'primary' : ''"
           :complete="!!newPlugin"
+          value="1"
           editable
         />
         <template v-if="hasDepartments">
           <v-divider />
           <v-stepper-item
-            value="2"
             :title="t('selectOwner')"
             :color="step === '2' ? 'primary' : ''"
             :editable="!!newPlugin"
+            value="2"
           />
         </template>
         <v-divider />
         <v-stepper-item
-          value="3"
           :title="t('information')"
           :color="step === '3' ? 'primary' : ''"
           :editable="!!newPlugin"
+          value="3"
         />
       </v-stepper-header>
 
@@ -57,8 +57,8 @@
               cols="12"
             >
               <v-card
-                class="h-100"
                 :color="newPlugin === artefact._id ? 'primary' : ''"
+                class="h-100"
                 @click="newPlugin = artefact._id; step = hasDepartments ? '2' : '3'"
               >
                 <template #title>
@@ -103,12 +103,12 @@
               <vjsf
                 v-if="catalogSchema"
                 v-model="newCatalog"
-                class="mr-2"
                 :schema="catalogSchema"
                 :options="vjsfOptions"
+                :sub-agent="true"
+                class="mr-2"
                 data-title="New catalog configuration"
                 prefix-name="catalogConfig_"
-                :sub-agent="true"
               />
             </v-form>
           </v-defaults-provider>
@@ -122,10 +122,10 @@
       >
         <template #next>
           <v-btn
-            color="primary"
-            variant="flat"
             :disabled="step === '3' && (!valid || !newPlugin)"
             :loading="createCatalog.loading.value"
+            color="primary"
+            variant="flat"
             @click="step === '2' ? step = '3' : createCatalog.execute()"
           >
             {{ step === '2' ? t('next') : t('create') }}
@@ -135,6 +135,39 @@
     </v-stepper>
   </v-container>
 </template>
+
+<i18n lang="yaml">
+  en:
+    agentListPlugins: List the catalog types
+    agentSelectPlugin: Choose the catalog type
+    catalogs: Catalogs
+    catalog: Catalog
+    configuration: Configuration
+    create: Create
+    createCatalog: Create a catalog
+    errorCreatingCatalog: Error while creating the catalog
+    information: Information
+    next: Next
+    previous: Previous
+    selectCatalogType: Select catalog type
+    selectOwner: Select owner
+
+  fr:
+    agentListPlugins: Lister les types de catalogues
+    agentSelectPlugin: Choisir le type de catalogue
+    catalog: Catalogue
+    catalogs: Catalogues
+    configuration: Configuration
+    create: Créer
+    createCatalog: Créer un catalogue
+    errorCreatingCatalog: Erreur lors de la création du catalogue
+    information: Informations
+    next: Suivant
+    previous: Précédent
+    selectCatalogType: Sélection du type de catalogue
+    selectOwner: Sélection du propriétaire
+
+</i18n>
 
 <script setup lang="ts">
 import type { Account } from '@data-fair/lib-common-types/session'
@@ -306,39 +339,6 @@ const vjsfOptions: VjsfOptions = {
   xI18n: true
 }
 </script>
-
-<i18n lang="yaml">
-  en:
-    agentListPlugins: List the catalog types
-    agentSelectPlugin: Choose the catalog type
-    catalogs: Catalogs
-    catalog: Catalog
-    configuration: Configuration
-    create: Create
-    createCatalog: Create a catalog
-    errorCreatingCatalog: Error while creating the catalog
-    information: Information
-    next: Next
-    previous: Previous
-    selectCatalogType: Select catalog type
-    selectOwner: Select owner
-
-  fr:
-    agentListPlugins: Lister les types de catalogues
-    agentSelectPlugin: Choisir le type de catalogue
-    catalog: Catalogue
-    catalogs: Catalogues
-    configuration: Configuration
-    create: Créer
-    createCatalog: Créer un catalogue
-    errorCreatingCatalog: Erreur lors de la création du catalogue
-    information: Informations
-    next: Suivant
-    previous: Précédent
-    selectCatalogType: Sélection du type de catalogue
-    selectOwner: Sélection du propriétaire
-
-</i18n>
 
 <style scoped>
 </style>

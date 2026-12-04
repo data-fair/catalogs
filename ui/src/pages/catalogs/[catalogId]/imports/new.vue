@@ -1,8 +1,8 @@
 <template>
   <v-container
-    data-iframe-height
     style="min-height:800px"
     class="pa-0"
+    data-iframe-height
     fluid
   >
     <v-stepper
@@ -12,18 +12,18 @@
       <v-stepper-header>
         <v-stepper-item
           :title="t('step1.title')"
-          value="1"
           :color="step === '1' ? 'primary' : ''"
           :complete="!!selectedResource"
+          value="1"
           editable
         />
 
         <v-divider />
         <v-stepper-item
           :title="t('step2.title')"
-          value="2"
           :color="step === '2' ? 'primary' : ''"
           :editable="!!selectedResource"
+          value="2"
         />
       </v-stepper-header>
 
@@ -57,9 +57,9 @@
                 v-model="importConfig"
                 :schema="importSchema"
                 :options="vjsfOptions"
+                :sub-agent="true"
                 data-title="New import configuration"
                 prefix-name="importConfig_"
-                :sub-agent="true"
               >
                 <template #scheduling-summary="{ node }">
                   {{ t(`frequency.${node.data.type}`) }}
@@ -109,10 +109,10 @@
             <v-spacer v-if="step === '1'" />
             <v-btn
               v-bind="props"
-              color="primary"
-              variant="flat"
               :disabled="step === '1' ? !selectedResource : (!validImportConfig || !selectedResource)"
               :loading="step === '2' ? createImport.loading.value : false"
+              color="primary"
+              variant="flat"
             >
               {{ t(`step${step}.next`) }}
             </v-btn>
@@ -122,6 +122,54 @@
     </v-stepper>
   </v-container>
 </template>
+
+<i18n lang="yaml">
+  en:
+    catalogs: Catalogs
+    createNewImport: Create a new import
+    datasetFromImport:
+      text: This dataset was created from
+      link: this import
+      textEnd: ". If you overwrite this dataset, the existing import will be deleted."
+    frequency:
+      annual: Every year,
+      daily: Every day,
+      hourly: ''
+      monthly: Every month,
+      weekly: Every week,
+    imports: Imports
+    previous: Previous
+    step1:
+      next: Next
+      title: Select Resource
+    step2:
+      next: Import
+      title: Import Configuration
+    timezone: 'Timezone:'
+
+  fr:
+    catalogs: Catalogues
+    createNewImport: Créer un nouvel import
+    datasetFromImport:
+      text: Ce jeu de données à été créé depuis
+      link: cet import
+      textEnd: ". Si vous écrasez ce jeu de données, l'import existant sera supprimé."
+    frequency:
+      annual: Tous les ans,
+      daily: Tous les jours,
+      hourly: ''
+      monthly: Tous les mois,
+      weekly: Toutes les semaines,
+    imports: Imports
+    previous: Précédent
+    step1:
+      next: Suivant
+      title: Sélection d'une ressource
+    step2:
+      next: Importer
+      title: Configuration de l'import
+    timezone: 'Fuseau horaire :'
+</i18n>
 
 <script setup lang="ts">
 import type { Import } from '#api/types'
@@ -247,52 +295,6 @@ const vjsfOptions = computed<VjsfOptions>(() => ({
 }))
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    catalogs: Catalogs
-    createNewImport: Create a new import
-    datasetFromImport:
-      text: This dataset was created from
-      link: this import
-      textEnd: ". If you overwrite this dataset, the existing import will be deleted."
-    frequency:
-      daily: Every day,
-      hourly: ''
-      monthly: Every month,
-      weekly: Every week,
-    imports: Imports
-    previous: Previous
-    step1:
-      next: Next
-      title: Select Resource
-    step2:
-      next: Import
-      title: Import Configuration
-    timezone: 'Timezone:'
-
-  fr:
-    catalogs: Catalogues
-    createNewImport: Créer un nouvel import
-    datasetFromImport:
-      text: Ce jeu de données à été créé depuis
-      link: cet import
-      textEnd: ". Si vous écrasez ce jeu de données, l'import existant sera supprimé."
-    frequency:
-      daily: Tous les jours,
-      hourly: ''
-      monthly: Tous les mois,
-      weekly: Toutes les semaines,
-    imports: Imports
-    previous: Précédent
-    step1:
-      next: Suivant
-      title: Sélection d'une ressource
-    step2:
-      next: Importer
-      title: Configuration de l'import
-    timezone: 'Fuseau horaire :'
-</i18n>
 
 <style scoped>
 </style>

@@ -6,8 +6,8 @@
     <!-- Target dataset -->
     <card-meta-line
       :icon="mdiDatabase"
-      icon-color="primary"
       :text="imp.dataFairDataset ? (imp.dataFairDataset.title ?? imp.dataFairDataset.id) : t('newDataset')"
+      icon-color="primary"
     />
 
     <!-- Scheduling -->
@@ -50,49 +50,6 @@
     </template>
   </card-shell>
 </template>
-
-<script setup lang="ts">
-import type { Import } from '#api/types'
-import { mdiClockOutline, mdiDatabase, mdiSync } from '@mdi/js'
-import cronstrue from 'cronstrue'
-import 'cronstrue/locales/en'
-import 'cronstrue/locales/fr'
-import { toCRON } from '@data-fair/catalogs-shared/cron.ts'
-
-const { t } = useI18n()
-const { dayjs } = useLocaleDayjs()
-const session = useSession()
-
-const { imp } = defineProps<{
-  imp: Import
-}>()
-
-const dateTime = (date: string) => ({ date: dayjs(date).format('L'), time: dayjs(date).format('LT') })
-
-const schedule = computed(() => {
-  if (imp.isSchedulingActive === false || !imp.scheduling.length) return t('manual')
-  return imp.scheduling.map(s => cronstrue.toString(toCRON(s), { locale: session.lang.value })).join(' · ')
-})
-
-const lastImport = computed(() => {
-  if (imp.status === 'running' && imp.startedAt) return { text: t('started', { from: dayjs(imp.startedAt).fromNow() }), help: t('startedHelp', dateTime(imp.startedAt)) }
-  if (imp.lastImportDate) return { text: t('imported', dateTime(imp.lastImportDate)), help: t('importedHelp', dateTime(imp.lastImportDate)) }
-  return { text: t('neverImported'), help: t('createdHelp', dateTime(imp.created.date)) }
-})
-
-const statuses = computed(() => ({
-  done: { icon: mdiCheckCircle, color: 'success', text: t('status.done') },
-  error: { icon: mdiAlert, color: 'error', text: t('status.error'), strong: true },
-  running: { icon: mdiSync, color: 'primary', text: t('status.running'), loading: true },
-  waiting: { icon: mdiClockOutline, text: t('status.waiting') }
-}))
-
-const statusHelp = computed(() => {
-  if (imp.status === 'error') return imp.finishedAt ? t('statusHelp.errorAt', dateTime(imp.finishedAt)) : t('statusHelp.error')
-  if (imp.status === 'waiting' && !imp.lastImportDate) return t('statusHelp.firstWaiting')
-  return t(`statusHelp.${imp.status}`)
-})
-</script>
 
 <i18n lang="yaml">
   en:
@@ -150,3 +107,46 @@ const statusHelp = computed(() => {
       firstWaiting: En attente du premier import
 
 </i18n>
+
+<script setup lang="ts">
+import type { Import } from '#api/types'
+import { mdiClockOutline, mdiDatabase, mdiSync } from '@mdi/js'
+import cronstrue from 'cronstrue'
+import 'cronstrue/locales/en'
+import 'cronstrue/locales/fr'
+import { toCRON } from '@data-fair/catalogs-shared/cron.ts'
+
+const { t } = useI18n()
+const { dayjs } = useLocaleDayjs()
+const session = useSession()
+
+const { imp } = defineProps<{
+  imp: Import
+}>()
+
+const dateTime = (date: string) => ({ date: dayjs(date).format('L'), time: dayjs(date).format('LT') })
+
+const schedule = computed(() => {
+  if (imp.isSchedulingActive === false || !imp.scheduling.length) return t('manual')
+  return imp.scheduling.map(s => cronstrue.toString(toCRON(s), { locale: session.lang.value })).join(' · ')
+})
+
+const lastImport = computed(() => {
+  if (imp.status === 'running' && imp.startedAt) return { text: t('started', { from: dayjs(imp.startedAt).fromNow() }), help: t('startedHelp', dateTime(imp.startedAt)) }
+  if (imp.lastImportDate) return { text: t('imported', dateTime(imp.lastImportDate)), help: t('importedHelp', dateTime(imp.lastImportDate)) }
+  return { text: t('neverImported'), help: t('createdHelp', dateTime(imp.created.date)) }
+})
+
+const statuses = computed(() => ({
+  done: { icon: mdiCheckCircle, color: 'success', text: t('status.done') },
+  error: { icon: mdiAlert, color: 'error', text: t('status.error'), strong: true },
+  running: { icon: mdiSync, color: 'primary', text: t('status.running'), loading: true },
+  waiting: { icon: mdiClockOutline, text: t('status.waiting') }
+}))
+
+const statusHelp = computed(() => {
+  if (imp.status === 'error') return imp.finishedAt ? t('statusHelp.errorAt', dateTime(imp.finishedAt)) : t('statusHelp.error')
+  if (imp.status === 'waiting' && !imp.lastImportDate) return t('statusHelp.firstWaiting')
+  return t(`statusHelp.${imp.status}`)
+})
+</script>

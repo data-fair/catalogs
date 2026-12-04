@@ -51,13 +51,13 @@
         <v-text-field
           v-if="supportsSearch"
           v-model="search"
+          :append-inner-icon="mdiMagnify"
+          :placeholder="t('search')"
           class="mx-4"
           color="primary"
           density="compact"
           max-width="400"
           variant="outlined"
-          :append-inner-icon="mdiMagnify"
-          :placeholder="t('search')"
           autofocus
           hide-details
           clearable
@@ -119,6 +119,34 @@
     </template>
   </tableComponent>
 </template>
+
+<i18n lang="yaml">
+en:
+  agentBrowse: Browse the remote catalog
+  agentSelect: Select a remote resource
+  alreadyImported: Already imported
+  format: Format
+  import: Import
+  loading: Loading resources...
+  name: Name
+  noItemsFound: No items found at this level
+  search: Search...
+  size: Size
+  updatedAt: Updated At
+
+fr:
+  agentBrowse: Parcourir le catalogue distant
+  agentSelect: Sélectionner une ressource distante
+  alreadyImported: Déjà importé
+  format: Format
+  import: Importer
+  loading: Chargement des ressources...
+  name: Nom
+  noItemsFound: Aucun élément trouvé à ce niveau
+  search: Rechercher...
+  size: Taille
+  updatedAt: Mis à jour le
+</i18n>
 
 <script setup lang="ts">
 import type CatalogPlugin from '@data-fair/types-catalogs'
@@ -367,34 +395,6 @@ const vjsfOptions = computed<VjsfOptions>(() => ({
   xI18n: true
 }))
 </script>
-
-<i18n lang="yaml">
-en:
-  agentBrowse: Browse the remote catalog
-  agentSelect: Select a remote resource
-  alreadyImported: Already imported
-  format: Format
-  import: Import
-  loading: Loading resources...
-  name: Name
-  noItemsFound: No items found at this level
-  search: Search...
-  size: Size
-  updatedAt: Updated At
-
-fr:
-  agentBrowse: Parcourir le catalogue distant
-  agentSelect: Sélectionner une ressource distante
-  alreadyImported: Déjà importé
-  format: Format
-  import: Importer
-  loading: Chargement des ressources...
-  name: Nom
-  noItemsFound: Aucun élément trouvé à ce niveau
-  search: Rechercher...
-  size: Taille
-  updatedAt: Mis à jour le
-</i18n>
 
 <style scoped>
 :deep(.v-breadcrumbs-item:not(.v-breadcrumbs-item--active)) {

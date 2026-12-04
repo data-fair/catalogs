@@ -20,6 +20,15 @@
   />
 </template>
 
+<i18n lang="yaml">
+  en:
+    dateFormat: 'D MMM YYYY at HH:mm'
+    formerUser: Former user
+  fr:
+    dateFormat: 'D MMM YYYY à HH:mm'
+    formerUser: Ancien utilisateur
+</i18n>
+
 <script setup lang="ts">
 
 const { dayjs } = useLocaleDayjs()
@@ -41,15 +50,6 @@ const avatarUrl = computed(() => {
 })
 
 </script>
-
-<i18n lang="yaml">
-  en:
-    dateFormat: 'D MMM YYYY at HH:mm'
-    formerUser: Former user
-  fr:
-    dateFormat: 'D MMM YYYY à HH:mm'
-    formerUser: Ancien utilisateur
-</i18n>
 
 <style scoped>
 </style>

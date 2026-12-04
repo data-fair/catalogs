@@ -9,8 +9,8 @@
       <div
         v-if="thumbnailUrl"
         ref="logoEl"
-        class="catalog-card-logo"
         :style="{ backgroundImage: `url(&quot;${thumbnailUrl}&quot;)`, width: logoSize, height: logoSize }"
+        class="catalog-card-logo"
       />
     </template>
 
@@ -31,14 +31,14 @@
       <card-meta-line
         v-if="canImport"
         :icon="mdiDownload"
-        icon-color="primary"
         :text="t('imports', catalog.importsCount || 0)"
+        icon-color="primary"
       />
       <card-meta-line
         v-if="canPublish"
         :icon="mdiUpload"
-        icon-color="primary"
         :text="t('publications', catalog.publicationsCount || 0)"
+        icon-color="primary"
       />
     </div>
 
@@ -53,8 +53,8 @@
       <card-state-info
         v-if="errors"
         :icon="mdiAlert"
-        color="error"
         :text="t('errors', errors)"
+        color="error"
         strong
       >
         <div v-if="catalog.importsErrorCount">
@@ -67,13 +67,36 @@
       <card-state-info
         v-else
         :icon="mdiCheckCircle"
-        color="success"
         :title="t('noError')"
         :help="t('noErrorHelp')"
+        color="success"
       />
     </template>
   </card-shell>
 </template>
+
+<i18n lang="yaml">
+  en:
+    deleted: Deleted
+    imports: 'No import | {count} import | {count} imports'
+    publications: 'No publication | {count} publication | {count} publications'
+    errors: '{count} in error'
+    importsError: '{count} import in error | {count} imports in error'
+    publicationsError: '{count} publication in error | {count} publications in error'
+    noError: No error
+    noErrorHelp: Imports and publications are up to date.
+
+  fr:
+    deleted: Supprimé
+    imports: 'Aucun import | {count} import | {count} imports'
+    publications: 'Aucune publication | {count} publication | {count} publications'
+    errors: '{count} en erreur'
+    importsError: '{count} import en erreur | {count} imports en erreur'
+    publicationsError: '{count} publication en erreur | {count} publications en erreur'
+    noError: Aucune erreur
+    noErrorHelp: Les imports et publications sont à jour.
+
+</i18n>
 
 <script setup lang="ts">
 import type { CatalogsGetRes } from '#api/doc'
@@ -115,29 +138,6 @@ watch(logoEl, (el) => {
 })
 onBeforeUnmount(() => observer?.disconnect())
 </script>
-
-<i18n lang="yaml">
-  en:
-    deleted: Deleted
-    imports: 'No import | {count} import | {count} imports'
-    publications: 'No publication | {count} publication | {count} publications'
-    errors: '{count} in error'
-    importsError: '{count} import in error | {count} imports in error'
-    publicationsError: '{count} publication in error | {count} publications in error'
-    noError: No error
-    noErrorHelp: Imports and publications are up to date.
-
-  fr:
-    deleted: Supprimé
-    imports: 'Aucun import | {count} import | {count} imports'
-    publications: 'Aucune publication | {count} publication | {count} publications'
-    errors: '{count} en erreur'
-    importsError: '{count} import en erreur | {count} imports en erreur'
-    publicationsError: '{count} publication en erreur | {count} publications en erreur'
-    noError: Aucune erreur
-    noErrorHelp: Les imports et publications sont à jour.
-
-</i18n>
 
 <style scoped>
 .catalog-card-logo { flex: none; background: center / contain no-repeat; }

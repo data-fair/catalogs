@@ -9,8 +9,8 @@
     <card-meta-line
       v-if="publication.action !== 'delete'"
       :icon="mdiUpload"
-      icon-color="primary"
       :text="publication.action === 'createResource' || publication.action === 'replaceResource' ? t('asResource') : t('asDataset')"
+      icon-color="primary"
     />
 
     <!-- Remote folder -->
@@ -34,43 +34,6 @@
     </template>
   </card-shell>
 </template>
-
-<script setup lang="ts">
-import type { Publication } from '#api/types'
-import { mdiClockOutline, mdiDeleteClock, mdiSync } from '@mdi/js'
-
-const { t } = useI18n()
-const { dayjs } = useLocaleDayjs()
-
-const { publication } = defineProps<{
-  publication: Publication
-  fromCatalog?: boolean
-}>()
-
-const isDelete = computed(() => publication.action === 'delete')
-
-const state = computed(() => ({
-  done: { icon: mdiCheckCircle, color: 'success', text: t(isDelete.value ? 'status.deleted' : 'status.done') },
-  error: { icon: mdiAlert, color: 'error', text: t('status.error'), strong: true },
-  running: { icon: mdiSync, color: 'primary', text: t('status.running'), loading: true },
-  waiting: isDelete.value
-    ? { icon: mdiDeleteClock, color: 'warning', text: t('status.toDelete'), strong: true }
-    : { icon: mdiClockOutline, text: t('status.waiting') }
-})[publication.status])
-
-const statusHelp = computed(() => {
-  if (isDelete.value) return t(`publicationStatusDelete.${publication.status}`)
-  if (publication.status === 'error') {
-    const error = publication.logs?.filter(log => log.type === 'error').pop()
-    if (error) return t('errorAt', { date: dayjs(error.date).format('L'), msg: error.msg })
-  }
-  if (publication.status === 'done' && publication.lastPublicationDate) {
-    return t('lastPublication', { date: dayjs(publication.lastPublicationDate).format('L'), time: dayjs(publication.lastPublicationDate).format('LT') })
-  }
-  if (publication.status === 'waiting' && !publication.lastPublicationDate) return t('firstWaiting')
-  return t(`publicationStatus.${publication.status}`)
-})
-</script>
 
 <i18n lang="yaml">
   en:
@@ -126,3 +89,40 @@ const statusHelp = computed(() => {
       waiting: 'En attente de suppression'
 
 </i18n>
+
+<script setup lang="ts">
+import type { Publication } from '#api/types'
+import { mdiClockOutline, mdiDeleteClock, mdiSync } from '@mdi/js'
+
+const { t } = useI18n()
+const { dayjs } = useLocaleDayjs()
+
+const { publication } = defineProps<{
+  publication: Publication
+  fromCatalog?: boolean
+}>()
+
+const isDelete = computed(() => publication.action === 'delete')
+
+const state = computed(() => ({
+  done: { icon: mdiCheckCircle, color: 'success', text: t(isDelete.value ? 'status.deleted' : 'status.done') },
+  error: { icon: mdiAlert, color: 'error', text: t('status.error'), strong: true },
+  running: { icon: mdiSync, color: 'primary', text: t('status.running'), loading: true },
+  waiting: isDelete.value
+    ? { icon: mdiDeleteClock, color: 'warning', text: t('status.toDelete'), strong: true }
+    : { icon: mdiClockOutline, text: t('status.waiting') }
+})[publication.status])
+
+const statusHelp = computed(() => {
+  if (isDelete.value) return t(`publicationStatusDelete.${publication.status}`)
+  if (publication.status === 'error') {
+    const error = publication.logs?.filter(log => log.type === 'error').pop()
+    if (error) return t('errorAt', { date: dayjs(error.date).format('L'), msg: error.msg })
+  }
+  if (publication.status === 'done' && publication.lastPublicationDate) {
+    return t('lastPublication', { date: dayjs(publication.lastPublicationDate).format('L'), time: dayjs(publication.lastPublicationDate).format('LT') })
+  }
+  if (publication.status === 'waiting' && !publication.lastPublicationDate) return t('firstWaiting')
+  return t(`publicationStatus.${publication.status}`)
+})
+</script>
