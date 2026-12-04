@@ -60,7 +60,7 @@
         </v-col>
       </v-row>
     </template>
-    <navigation-right v-if="catalogsFetch.data.value && getAccountRole(session.state, session.state.account) === 'admin'">
+    <df-navigation-right v-if="catalogsFetch.data.value && getAccountRole(session.state, session.state.account) === 'admin'">
       <catalogs-actions
         v-model:search="search"
         v-model:show-all="showAll"
@@ -70,7 +70,7 @@
         :facets="catalogsFetch.data.value?.facets || {}"
         :plugins="pluginsList"
       />
-    </navigation-right>
+    </df-navigation-right>
   </v-container>
 </template>
 
@@ -91,9 +91,6 @@
 <script setup lang="ts">
 import type { CatalogsGetRes } from '#api/doc'
 import { getAccountRole } from '@data-fair/lib-vue/session'
-import DfLayoutEmptyState from '@data-fair/lib-vuetify/layout-empty-state.vue'
-import DfLayoutFetchError from '@data-fair/lib-vuetify/layout-fetch-error.vue'
-import NavigationRight from '@data-fair/lib-vuetify/navigation-right.vue'
 import { mdiTransitConnection } from '@mdi/js'
 import { useAgentState } from '@data-fair/lib-vue-agents'
 

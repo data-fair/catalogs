@@ -21,9 +21,9 @@
       </template>
     </df-section-tabs>
 
-    <navigation-right>
+    <df-navigation-right>
       <publication-actions :publication />
-    </navigation-right>
+    </df-navigation-right>
   </v-container>
 </template>
 
@@ -46,8 +46,6 @@ fr:
 import type { Log } from '@data-fair/types-catalogs'
 import type { Publication } from '#api/types'
 
-import DfSectionTabs from '@data-fair/lib-vuetify/section-tabs.vue'
-import NavigationRight from '@data-fair/lib-vuetify/navigation-right.vue'
 
 const { t } = useI18n()
 const route = useRoute<'/catalogs/[catalogId]/publications/[publicationId]'>()

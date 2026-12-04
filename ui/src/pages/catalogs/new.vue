@@ -84,7 +84,7 @@
 
         <!-- Step 2: Select owner (optional) -->
         <v-stepper-window-item value="2">
-          <owner-pick
+          <df-owner-pick
             v-model="newOwner"
             v-model:ready="ownersReady"
           />
@@ -170,8 +170,6 @@ import type { Options as VjsfOptions } from '@koumoul/vjsf'
 import { computedAsync, until } from '@vueuse/core'
 import { emitAgentEvent, useAgentTool } from '@data-fair/lib-vue-agents'
 import Vjsf from '@koumoul/vjsf/webmcp'
-import DfLayoutFetchError from '@data-fair/lib-vuetify/layout-fetch-error.vue'
-import OwnerPick from '@data-fair/lib-vuetify/owner-pick.vue'
 import jsonSchema from '@data-fair/lib-utils/json-schema.js'
 import { resolvedSchema as catalogSchemaBase } from '#api/types/catalog'
 

@@ -38,7 +38,7 @@
   </v-menu>
 
   <!-- Search field -->
-  <search-field
+  <df-search-field
     v-model="search"
     class="mt-2"
   />
@@ -107,7 +107,6 @@
 
 <script setup lang="ts">
 import type { CatalogsFacets } from '#api/doc'
-import SearchField from '@data-fair/lib-vuetify/search-field.vue'
 import '@data-fair/frame/lib/d-frame.js'
 
 const { adminMode, plugins, facets } = defineProps<{

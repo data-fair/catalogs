@@ -152,7 +152,7 @@
           indeterminate
         />
         <v-card-text>
-          <owner-pick
+          <df-owner-pick
             v-model="newOwner"
             v-model:ready="ownersReady"
             message=" "
@@ -244,7 +244,6 @@
 </i18n>
 
 <script setup lang="ts">
-import ownerPick from '@data-fair/lib-vuetify/owner-pick.vue'
 
 const { t } = useI18n()
 const { catalog, supportPublication } = useCatalogStore()

@@ -34,12 +34,11 @@
         Se connecter (Super Admin)
       </v-btn>
     </v-toolbar-items>
-    <personal-menu />
+    <df-personal-menu />
   </v-app-bar>
 </template>
 
 <script setup lang="ts">
-import personalMenu from '@data-fair/lib-vuetify/personal-menu.vue'
 
 const session = useSession()
 const url = `${$sitePath}/simple-directory/login?redirect=${encodeURIComponent(window.location.href)}&adminMode=true`
