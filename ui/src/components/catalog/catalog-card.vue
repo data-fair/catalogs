@@ -28,7 +28,7 @@
 
       <!-- Owner -->
       <template #append>
-        <owner-avatar
+        <df-owner-avatar
           v-if="showOwner"
           :owner="catalog.owner"
         />
@@ -114,7 +114,6 @@
 
 <script setup lang="ts">
 import type { CatalogsGetRes } from '#api/doc'
-import ownerAvatar from '@data-fair/lib-vuetify/owner-avatar.vue'
 import { mdiPowerPlug } from '@mdi/js'
 
 const { t } = useI18n()

@@ -59,7 +59,6 @@
           max-width="400"
           variant="outlined"
           autofocus
-          hide-details
           clearable
         />
       </div>
@@ -151,9 +150,9 @@ fr:
 <script setup lang="ts">
 import type CatalogPlugin from '@data-fair/types-catalogs'
 import type { Catalog, Plugin, Import, Publication } from '#api/types'
+import type { Options as VjsfOptions } from '@koumoul/vjsf'
 
 import Vjsf from '@koumoul/vjsf/webmcp'
-import type { Options as VjsfOptions } from '@koumoul/vjsf'
 import { VDataTable, VDataTableServer } from 'vuetify/components'
 import formatBytes from '@data-fair/lib-vue/format/bytes.js'
 import { until } from '@vueuse/core'

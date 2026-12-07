@@ -84,7 +84,7 @@
 
         <!-- Step 2: Select owner (optional) -->
         <v-stepper-window-item value="2">
-          <owner-pick
+          <df-owner-pick
             v-model="newOwner"
             v-model:ready="ownersReady"
           />
@@ -92,26 +92,18 @@
 
         <!-- Step 3: Catalog configuration -->
         <v-stepper-window-item value="3">
-          <v-defaults-provider
-            :defaults="{
-              global: {
-                hideDetails: 'auto'
-              }
-            }"
-          >
-            <v-form v-model="valid">
-              <vjsf
-                v-if="catalogSchema"
-                v-model="newCatalog"
-                :schema="catalogSchema"
-                :options="vjsfOptions"
-                :sub-agent="true"
-                class="mr-2"
-                data-title="New catalog configuration"
-                prefix-name="catalogConfig_"
-              />
-            </v-form>
-          </v-defaults-provider>
+          <v-form v-model="valid">
+            <vjsf
+              v-if="catalogSchema"
+              v-model="newCatalog"
+              :schema="catalogSchema"
+              :options="vjsfOptions"
+              :sub-agent="true"
+              class="mr-2"
+              data-title="New catalog configuration"
+              prefix-name="catalogConfig_"
+            />
+          </v-form>
         </v-stepper-window-item>
       </v-stepper-window>
 
@@ -173,13 +165,11 @@
 import type { Account } from '@data-fair/lib-common-types/session'
 import type { Plugin } from '#api/types'
 import type { CatalogPostReq } from '#api/doc'
+import type { Options as VjsfOptions } from '@koumoul/vjsf'
 
 import { computedAsync, until } from '@vueuse/core'
 import { emitAgentEvent, useAgentTool } from '@data-fair/lib-vue-agents'
 import Vjsf from '@koumoul/vjsf/webmcp'
-import type { Options as VjsfOptions } from '@koumoul/vjsf'
-import DfLayoutFetchError from '@data-fair/lib-vuetify/layout-fetch-error.vue'
-import OwnerPick from '@data-fair/lib-vuetify/owner-pick.vue'
 import jsonSchema from '@data-fair/lib-utils/json-schema.js'
 import { resolvedSchema as catalogSchemaBase } from '#api/types/catalog'
 
