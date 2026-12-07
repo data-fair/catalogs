@@ -21,10 +21,7 @@
         cols="12"
         class="d-flex"
       >
-        <v-skeleton-loader
-          :class="$vuetify.theme.current.dark ? 'w-100' : 'w-100 skeleton'"
-          type="heading"
-        />
+        <card-skeleton />
       </v-col>
     </v-row>
     <!-- No catalogs created -->
@@ -96,6 +93,7 @@ import DfLayoutFetchError from '@data-fair/lib-vuetify/layout-fetch-error.vue'
 import NavigationRight from '@data-fair/lib-vuetify/navigation-right.vue'
 import { mdiTransitConnection } from '@mdi/js'
 import { useAgentState } from '@data-fair/lib-vue-agents'
+import cardSkeleton from '~/components/card/card-skeleton.vue'
 
 const session = useSessionAuthenticated()
 const showAll = useBooleanSearchParam('showAll')

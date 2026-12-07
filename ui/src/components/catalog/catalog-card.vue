@@ -17,7 +17,6 @@
     <!-- Plugin name -->
     <card-meta-line
       :icon="mdiPowerPlug"
-      :icon-color="plugin ? 'primary' : undefined"
       :color="plugin ? undefined : 'error'"
       :text="plugin?.title || `${t('deleted')} - ${catalog.plugin}`"
     />

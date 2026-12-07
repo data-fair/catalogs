@@ -11,10 +11,7 @@
       cols="12"
       class="d-flex"
     >
-      <v-skeleton-loader
-        :class="$vuetify.theme.current.dark ? 'w-100' : 'w-100 skeleton'"
-        type="heading"
-      />
+      <card-skeleton />
     </v-col>
   </v-row>
 
@@ -56,6 +53,7 @@
 
 <script setup lang="ts">
 import type { Import } from '#api/types'
+import cardSkeleton from '~/components/card/card-skeleton.vue'
 
 const { catalogId } = defineProps<{
   catalogId: string
