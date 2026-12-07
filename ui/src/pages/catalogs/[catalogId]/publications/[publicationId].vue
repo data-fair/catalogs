@@ -46,7 +46,6 @@ fr:
 import type { Log } from '@data-fair/types-catalogs'
 import type { Publication } from '#api/types'
 
-
 const { t } = useI18n()
 const route = useRoute<'/catalogs/[catalogId]/publications/[publicationId]'>()
 const ws = useWS('/catalogs/api/')

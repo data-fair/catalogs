@@ -244,7 +244,6 @@
 </i18n>
 
 <script setup lang="ts">
-
 const { t } = useI18n()
 const { catalog, supportPublication } = useCatalogStore()
 const showDuplicateMenu = ref(false)

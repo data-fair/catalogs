@@ -39,7 +39,6 @@
 </template>
 
 <script setup lang="ts">
-
 const session = useSession()
 const url = `${$sitePath}/simple-directory/login?redirect=${encodeURIComponent(window.location.href)}&adminMode=true`
 </script>
