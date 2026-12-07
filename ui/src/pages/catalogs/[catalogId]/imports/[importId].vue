@@ -46,9 +46,6 @@
         <v-tabs-window-item value="configuration">
           <v-defaults-provider
             :defaults="{
-              global: {
-                hideDetails: 'auto'
-              },
               VNumberInput: {
                 inset: true
               }
@@ -76,9 +73,9 @@
       </template>
     </df-section-tabs>
 
-    <navigation-right>
+    <df-navigation-right>
       <import-actions :imp />
-    </navigation-right>
+    </df-navigation-right>
   </v-container>
 </template>
 
@@ -124,9 +121,8 @@
 <script setup lang="ts">
 import type { Log } from '@data-fair/types-catalogs'
 import type { Import } from '#api/types'
+import type { Options as VjsfOptions } from '@koumoul/vjsf'
 
-import DfSectionTabs from '@data-fair/lib-vuetify/section-tabs.vue'
-import NavigationRight from '@data-fair/lib-vuetify/navigation-right.vue'
 import { utcs } from '@data-fair/catalogs-shared/utcs.ts'
 import cronstrue from 'cronstrue'
 import 'cronstrue/locales/en'
@@ -134,7 +130,6 @@ import 'cronstrue/locales/fr'
 
 import { emitAgentEvent } from '@data-fair/lib-vue-agents'
 import Vjsf from '@koumoul/vjsf/webmcp'
-import type { Options as VjsfOptions } from '@koumoul/vjsf'
 import jsonSchema from '@data-fair/lib-utils/json-schema.js'
 import clone from '@data-fair/lib-utils/clone.js'
 import equal from 'fast-deep-equal'

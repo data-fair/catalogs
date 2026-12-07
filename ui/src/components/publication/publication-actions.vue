@@ -131,7 +131,6 @@
         </div>
         <v-radio-group
           v-model="keepRemotePublication"
-          hide-details
         >
           <v-radio
             :value="false"

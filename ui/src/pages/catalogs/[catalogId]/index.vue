@@ -95,9 +95,9 @@
       </template>
     </df-section-tabs>
 
-    <navigation-right>
+    <df-navigation-right>
       <catalog-actions />
-    </navigation-right>
+    </df-navigation-right>
   </v-container>
 </template>
 
@@ -140,9 +140,6 @@
 
 <script setup lang="ts">
 import type { Catalog } from '#api/types'
-import DfLayoutFetchError from '@data-fair/lib-vuetify/layout-fetch-error.vue'
-import DfSectionTabs from '@data-fair/lib-vuetify/section-tabs.vue'
-import NavigationRight from '@data-fair/lib-vuetify/navigation-right.vue'
 import clone from '@data-fair/lib-utils/clone.js'
 import equal from 'fast-deep-equal'
 import { until } from '@vueuse/core'

@@ -1,28 +1,22 @@
 <template>
-  <v-defaults-provider
+  <v-form
     v-if="catalogSchema"
-    :defaults="{
-      global: {
-        hideDetails: 'auto'
-      }
-    }"
+    v-model="valid"
   >
-    <v-form v-model="valid">
-      <vjsf
-        v-if="editCatalog"
-        v-model="editCatalog"
-        :schema="catalogSchema"
-        :options="vjsfOptions"
-        :sub-agent="true"
-        data-title="Catalog configuration"
-        prefix-name="catalogConfig_"
-      >
-        <template #activity>
-          <catalog-activity />
-        </template>
-      </vjsf>
-    </v-form>
-  </v-defaults-provider>
+    <vjsf
+      v-if="editCatalog"
+      v-model="editCatalog"
+      :schema="catalogSchema"
+      :options="vjsfOptions"
+      :sub-agent="true"
+      data-title="Catalog configuration"
+      prefix-name="catalogConfig_"
+    >
+      <template #activity>
+        <catalog-activity />
+      </template>
+    </vjsf>
+  </v-form>
 </template>
 
 <i18n lang="yaml">
@@ -34,9 +28,9 @@
 
 <script setup lang="ts">
 import type { Catalog } from '#api/types'
+import type { Options as VjsfOptions } from '@koumoul/vjsf'
 
 import Vjsf from '@koumoul/vjsf/webmcp'
-import type { Options as VjsfOptions } from '@koumoul/vjsf'
 import jsonSchema from '@data-fair/lib-utils/json-schema.js'
 import { resolvedSchema as catalogSchemaBase } from '#api/types/catalog'
 
