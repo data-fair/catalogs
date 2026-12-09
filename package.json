@@ -39,7 +39,7 @@
     "url": "https://github.com/data-fair/catalogs/issues"
   },
   "engines": {
-    "node": ">=24.22.1"
+    "node": ">=24.23.0"
   },
   "dependencies": {
     "@data-fair/lib-types-builder": "^1.14.5"
