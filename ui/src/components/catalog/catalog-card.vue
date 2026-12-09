@@ -1,98 +1,77 @@
 <template>
-  <v-card
+  <card-shell
+    :title="catalog.title"
     :to="`/catalogs/${ catalog._id }` + ($route.query.showAll ? `?showAll=${$route.query.showAll}` : '')"
-    class="h-100 d-flex flex-column"
+    :owner="showOwner ? catalog.owner : undefined"
   >
-    <v-card-item class="text-primary">
-      <!-- Plugin thumbnail -->
-      <template
+    <template #prepend>
+      <!-- plugin thumbnail, square and as tall as the title (1 or 2 lines); its name is already in the plugin line -->
+      <div
         v-if="thumbnailUrl"
-        #prepend
+        ref="logoEl"
+        :style="{ backgroundImage: `url(&quot;${thumbnailUrl}&quot;)`, width: logoSize, height: logoSize }"
+        class="catalog-card-logo"
+      />
+    </template>
+
+    <!-- Plugin name -->
+    <card-meta-line
+      :icon="mdiPowerPlug"
+      :color="plugin ? undefined : 'error'"
+      :text="plugin?.title || `${t('deleted')} - ${catalog.plugin}`"
+    />
+
+    <!-- Imports and publications counts -->
+    <div
+      v-if="canImport || canPublish"
+      class="d-flex ga-4"
+      style="min-width: 0"
+    >
+      <card-meta-line
+        v-if="canImport"
+        :icon="mdiDownload"
+        :text="t('imports', catalog.importsCount || 0)"
+        icon-color="primary"
+      />
+      <card-meta-line
+        v-if="canPublish"
+        :icon="mdiUpload"
+        :text="t('publications', catalog.publicationsCount || 0)"
+        icon-color="primary"
+      />
+    </div>
+
+    <template #footer>
+      <!-- Modification and creation dates -->
+      <card-dates
+        :updated-at="catalog.updated.date"
+        :created-at="catalog.created.date"
+      />
+      <!-- Errors of the imports and publications, on the right -->
+      <v-spacer />
+      <card-state-info
+        v-if="errors"
+        :icon="mdiAlert"
+        :text="t('errors', errors)"
+        color="error"
+        strong
       >
-        <v-avatar
-          :image="thumbnailUrl"
-          rounded="0"
-          size="32"
-        />
-      </template>
-
-      <!-- Catalog title -->
-      <template #title>
-        <span
-          :title="catalog.title"
-          class="font-weight-bold"
-        >
-          {{ catalog.title }}
-        </span>
-      </template>
-
-      <!-- Owner -->
-      <template #append>
-        <df-owner-avatar
-          v-if="showOwner"
-          :owner="catalog.owner"
-        />
-      </template>
-    </v-card-item>
-    <v-divider />
-    <v-card-text class="pa-0">
-      <v-list
-        density="compact"
-        style="background-color: inherit;"
-      >
-        <!-- Catalog plugin -->
-        <v-list-item :class="{ 'text-error': !plugin }">
-          <template #prepend>
-            <v-icon :icon="mdiPowerPlug" />
-          </template>
-          {{ plugin?.title || `${t('deleted')} - ${catalog.plugin}` }}
-        </v-list-item>
-
-        <!-- Import counter -->
-        <v-list-item
-          v-if="catalog.capabilities.includes('import')"
-        >
-          <template #prepend>
-            <v-icon
-              :icon="mdiDownload"
-              color="primary"
-            />
-          </template>
-          {{ t('imports', catalog.importsCount || 0) }}
-          <span
-            v-if="catalog.importsErrorCount"
-            class="text-error"
-          >
-            ({{ t('importsError', catalog.importsErrorCount) }})
-          </span>
-        </v-list-item>
-
-        <!-- Publication counter -->
-        <v-list-item
-          v-if="catalog.capabilities.some(c => ['createFolderInRoot', 'createFolder', 'createResource', 'replaceFolder', 'replaceResource'].includes(c))"
-        >
-          <template #prepend>
-            <v-icon
-              :icon="mdiUpload"
-              color="primary"
-            />
-          </template>
-          {{ t('publications', catalog.publicationsCount || 0) }}
-          <span
-            v-if="catalog.publicationsErrorCount"
-            class="text-error"
-          >
-            ({{ t('publicationsError', catalog.publicationsErrorCount) }})
-          </span>
-        </v-list-item>
-
-        <!-- Description -->
-        <v-list-item v-if="catalog.description">
-          {{ catalog.description }}
-        </v-list-item>
-      </v-list>
-    </v-card-text>
-  </v-card>
+        <div v-if="catalog.importsErrorCount">
+          {{ t('importsError', catalog.importsErrorCount) }}
+        </div>
+        <div v-if="catalog.publicationsErrorCount">
+          {{ t('publicationsError', catalog.publicationsErrorCount) }}
+        </div>
+      </card-state-info>
+      <card-state-info
+        v-else
+        :icon="mdiCheckCircle"
+        :title="t('noError')"
+        :help="t('noErrorHelp')"
+        color="success"
+      />
+    </template>
+  </card-shell>
 </template>
 
 <i18n lang="yaml">
@@ -100,15 +79,21 @@
     deleted: Deleted
     imports: 'No import | {count} import | {count} imports'
     publications: 'No publication | {count} publication | {count} publications'
+    errors: '{count} in error'
     importsError: '{count} import in error | {count} imports in error'
     publicationsError: '{count} publication in error | {count} publications in error'
+    noError: No error
+    noErrorHelp: Imports and publications are up to date.
 
   fr:
     deleted: Supprimé
     imports: 'Aucun import | {count} import | {count} imports'
     publications: 'Aucune publication | {count} publication | {count} publications'
+    errors: '{count} en erreur'
     importsError: '{count} import en erreur | {count} imports en erreur'
     publicationsError: '{count} publication en erreur | {count} publications en erreur'
+    noError: Aucune erreur
+    noErrorHelp: Les imports et publications sont à jour.
 
 </i18n>
 
@@ -132,7 +117,27 @@ const thumbnailUrl = computed(() => {
   return null
 })
 
+const canImport = computed(() => catalog.capabilities.includes('import'))
+const canPublish = computed(() => catalog.capabilities.some(c => ['createFolderInRoot', 'createFolder', 'createResource', 'replaceFolder', 'replaceResource'].includes(c)))
+const errors = computed(() => (catalog.importsErrorCount ?? 0) + (catalog.publicationsErrorCount ?? 0))
+
+// the logo is as tall as the title: 1 line, 2 when the title wraps (a bigger logo only narrows the title, so it settles)
+const logoEl = ref<HTMLElement>()
+const twoLines = ref(false)
+const logoSize = computed(() => twoLines.value ? '3rem' : '1.5rem')
+let observer: ResizeObserver | undefined
+watch(logoEl, (el) => {
+  observer?.disconnect()
+  const title = el?.closest('.df-card')?.querySelector<HTMLElement>('.df-card-title')
+  if (!title) return
+  const update = () => { twoLines.value = title.getBoundingClientRect().height > parseFloat(getComputedStyle(title).lineHeight) * 1.5 }
+  observer = new ResizeObserver(update)
+  observer.observe(title)
+  update()
+})
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <style scoped>
+.catalog-card-logo { flex: none; background: center / contain no-repeat; }
 </style>
