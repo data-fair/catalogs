@@ -1,6 +1,6 @@
 import { resolve } from 'node:path'
 import express from 'express'
-import { session, errorHandler, createSiteMiddleware, createSpaMiddleware, defaultNonceCSPDirectives, createPingHandler } from '@data-fair/lib-express'
+import { session, errorHandler, createSiteMiddleware, createSpaMiddleware, defaultNonceCSPDirectives, createPingHandler, allowAnyScope } from '@data-fair/lib-express'
 import { ownChecks } from './admin/health.ts'
 import config, { uiConfig } from '#config'
 
@@ -53,7 +53,7 @@ if (process.env.NODE_ENV === 'development') {
   app.use('/api/test-env', (await import('./misc/routers/test-env.ts')).default)
 }
 
-app.get('/api/ping', createPingHandler(ownChecks))
+app.get('/api/ping', allowAnyScope, createPingHandler(ownChecks))
 
 app.use('/api', (req, res) => { res.status(404).send('unknown api endpoint') })
 

@@ -9,8 +9,8 @@
     "dev": "bash dev/run.sh",
     "dev-deps": "bash dev/deps.sh",
     "dev-setup": "bash dev/setup.sh",
-    "dev:api": "cd api && FORCE_COLOR=1 NODE_ENV=development DEBUG='webhooks-*' IGNORE_ASSERT_REQ_INTERNAL=true exec ../node_modules/.bin/nodemon -e js,ts,json index.ts",
-    "dev:worker": "cd worker && FORCE_COLOR=1 NODE_ENV=development DEBUG='worker*,locks*' exec ../node_modules/.bin/nodemon -e js,ts,json index.ts",
+    "dev:api": "cd api && FORCE_COLOR=1 NODE_ENV=development DEBUG='webhooks-*' IGNORE_ASSERT_REQ_INTERNAL=true exec ../node_modules/.bin/nodemon -e js,mjs,ts,json index.ts",
+    "dev:worker": "cd worker && FORCE_COLOR=1 NODE_ENV=development DEBUG='worker*,locks*' exec ../node_modules/.bin/nodemon -e js,mjs,ts,json index.ts",
     "dev:ui": "cd ui && FORCE_COLOR=1 NODE_CONFIG_DIR=../api/config/ exec ../node_modules/.bin/vite --port ${DEV_UI_PORT}",
     "lint": "eslint . && npm -w ui run lint",
     "lint-fix": "eslint --fix . && npm -w ui run lint-fix",
@@ -39,25 +39,23 @@
     "url": "https://github.com/data-fair/catalogs/issues"
   },
   "engines": {
-    "node": ">=24.22.1"
+    "node": ">=24.23.0"
   },
   "dependencies": {
-    "@data-fair/lib-types-builder": "^1.14.5"
+    "@data-fair/lib-types-builder": "^1.14.7"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
-    "@data-fair/lib-node": "^3.1.0",
+    "@data-fair/lib-node": "^4.0.0",
     "@data-fair/lib-utils": "^1.15.0",
     "@data-fair/openapi-mcp": "^0.14.2",
     "@json-layout/agents": "^0.5.0",
-    "@json-layout/core": "~2.12.1",
-    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@json-layout/core": "~2.13.3",
     "@playwright/test": "^1.60.0",
     "@types/debug": "^4.1.12",
     "@types/fs-extra": "^11.0.4",
     "dotenv": "^16.4.5",
-    "dotenv-cli": "^7.4.4",
     "eslint": "^10.12.0",
     "eslint-plugin-vue": "^10.11.1",
     "eslint-plugin-vuetify": "^2.7.3",
