@@ -1,3 +1,6 @@
+import dotenv from 'dotenv'
+dotenv.config({ path: ['.env', '../.env'], quiet: true })
+
 // the dev ports come from .env (copied from dev/default.env by npm run dev-deps); the production names of
 // custom-environment-variables.mjs (MONGO_URL, PRIVATE_REGISTRY_URL...) override this file
 /** @param {string} name */
