@@ -6,12 +6,14 @@
   >
     <template #prepend>
       <!-- plugin thumbnail, square and as tall as the title (1 or 2 lines); its name is already in the plugin line -->
-      <div
+      <img
         v-if="thumbnailUrl"
         ref="logoEl"
-        :style="{ backgroundImage: `url(&quot;${thumbnailUrl}&quot;)`, width: logoSize, height: logoSize }"
+        :src="thumbnailUrl"
+        :style="{ width: logoSize, height: logoSize }"
+        alt=""
         class="catalog-card-logo"
-      />
+      >
     </template>
 
     <!-- Plugin name -->
@@ -139,5 +141,5 @@ onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <style scoped>
-.catalog-card-logo { flex: none; background: center / contain no-repeat; }
+.catalog-card-logo { flex: none; object-fit: contain; }
 </style>

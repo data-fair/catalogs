@@ -22,7 +22,7 @@
 
     <template #footer>
       <!-- Last publication date -->
-      <span class="px-1">
+      <span class="px-1 text-truncate">
         {{ publication.lastPublicationDate ? t('published', { date: dayjs(publication.lastPublicationDate).format('L') }) : t('neverPublished') }}
       </span>
       <!-- Publication status, on the right -->
@@ -43,6 +43,7 @@
     neverPublished: Never published
     lastPublication: 'Last publication on {date} at {time}'
     errorAt: 'Publication error on {date}: {msg}'
+    deleteErrorAt: 'Deletion failed on {date}: {msg}'
     firstWaiting: Waiting for the first publication
     status:
       done: Published
@@ -69,6 +70,7 @@
     neverPublished: Jamais publié
     lastPublication: 'Dernière publication le {date} à {time}'
     errorAt: 'Publication en erreur le {date} : {msg}'
+    deleteErrorAt: 'Échec de la suppression le {date} : {msg}'
     firstWaiting: En attente de la première publication
     status:
       done: Publié
@@ -114,11 +116,11 @@ const state = computed(() => ({
 })[publication.status])
 
 const statusHelp = computed(() => {
-  if (isDelete.value) return t(`publicationStatusDelete.${publication.status}`)
   if (publication.status === 'error') {
     const error = publication.logs?.filter(log => log.type === 'error').pop()
-    if (error) return t('errorAt', { date: dayjs(error.date).format('L'), msg: error.msg })
+    if (error) return t(isDelete.value ? 'deleteErrorAt' : 'errorAt', { date: dayjs(error.date).format('L'), msg: error.msg })
   }
+  if (isDelete.value) return t(`publicationStatusDelete.${publication.status}`)
   if (publication.status === 'done' && publication.lastPublicationDate) {
     return t('lastPublication', { date: dayjs(publication.lastPublicationDate).format('L'), time: dayjs(publication.lastPublicationDate).format('LT') })
   }

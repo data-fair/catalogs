@@ -128,7 +128,7 @@ const dateTime = (date: string) => ({ date: dayjs(date).format('L'), time: dayjs
 
 const schedule = computed(() => {
   if (imp.isSchedulingActive === false || !imp.scheduling.length) return t('manual')
-  return imp.scheduling.map(s => cronstrue.toString(toCRON(s), { locale: session.lang.value })).join(' · ')
+  return imp.scheduling.map(s => cronstrue.toString(toCRON(s), { locale: session.lang.value, verbose: true })).join(' · ')
 })
 
 const lastImport = computed(() => {
