@@ -11,10 +11,7 @@
       cols="12"
       class="d-flex"
     >
-      <v-skeleton-loader
-        :class="$vuetify.theme.current.dark ? 'w-100' : 'w-100 skeleton'"
-        type="heading"
-      />
+      <card-skeleton />
     </v-col>
   </v-row>
   <span
@@ -30,7 +27,7 @@
     <h3 class="text-headline-small mt-0 mb-4">
       {{ t('nbPublications', publicationsStore.count.value) }}
     </h3>
-    <v-row class="d-flex align-stretch">
+    <v-row class="d-flex align-stretch df-card-grid">
       <v-col
         v-for="publication in publicationsStore.publications.value"
         :key="publication._id"
@@ -61,6 +58,7 @@
 </i18n>
 
 <script setup lang="ts">
+import cardSkeleton from '~/components/card/card-skeleton.vue'
 
 // Used to filter the publications
 const { catalogId, dataFairDatasetId } = defineProps<{

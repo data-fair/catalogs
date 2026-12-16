@@ -21,10 +21,7 @@
         cols="12"
         class="d-flex"
       >
-        <v-skeleton-loader
-          :class="$vuetify.theme.current.dark ? 'w-100' : 'w-100 skeleton'"
-          type="heading"
-        />
+        <card-skeleton />
       </v-col>
     </v-row>
     <!-- No catalogs created -->
@@ -44,7 +41,7 @@
     />
     <!-- List of catalogs -->
     <template v-else>
-      <v-row class="d-flex align-stretch">
+      <v-row class="d-flex align-stretch df-card-grid">
         <v-col
           v-for="catalog in displayCatalogs"
           :key="catalog._id"
@@ -93,6 +90,7 @@ import type { CatalogsGetRes } from '#api/doc'
 import { getAccountRole } from '@data-fair/lib-vue/session'
 import { mdiTransitConnection } from '@mdi/js'
 import { useAgentState } from '@data-fair/lib-vue-agents'
+import cardSkeleton from '~/components/card/card-skeleton.vue'
 
 const session = useSessionAuthenticated()
 const showAll = useBooleanSearchParam('showAll')
