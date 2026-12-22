@@ -11,10 +11,7 @@
       cols="12"
       class="d-flex"
     >
-      <v-skeleton-loader
-        :class="$vuetify.theme.current.dark ? 'w-100' : 'w-100 skeleton'"
-        type="heading"
-      />
+      <card-skeleton />
     </v-col>
   </v-row>
 
@@ -29,7 +26,7 @@
     <h3 class="text-headline-small mt-0 mb-4">
       {{ t('nbImports', importsFetch.data.value.count) }}
     </h3>
-    <v-row class="d-flex align-stretch">
+    <v-row class="d-flex align-stretch df-card-grid">
       <v-col
         v-for="imp in importsFetch.data.value.results"
         :key="imp._id"
@@ -56,6 +53,7 @@
 
 <script setup lang="ts">
 import type { Import } from '#api/types'
+import cardSkeleton from '~/components/card/card-skeleton.vue'
 
 const { catalogId } = defineProps<{
   catalogId: string
