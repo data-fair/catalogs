@@ -27,6 +27,22 @@
         />
       </v-col>
     </v-row>
+    <!-- List fetch failed -->
+    <df-layout-fetch-error
+      v-else-if="catalogsFetch.error.value"
+      :error="catalogsFetch.error.value"
+    >
+      <template #actions>
+        <v-btn
+          :prepend-icon="mdiRefresh"
+          color="primary"
+          variant="flat"
+          @click="catalogsFetch.refresh()"
+        >
+          {{ t('retry') }}
+        </v-btn>
+      </template>
+    </df-layout-fetch-error>
     <!-- No catalogs created -->
     <df-layout-empty-state
       v-else-if="!catalogsFetch.data.value?.results.length"
@@ -76,22 +92,26 @@
 
 <i18n lang="yaml">
   en:
+    catalogs: Catalogs
     catalogDisplayed: No catalogs | {displayed}/{count} catalog displayed | {displayed}/{count} catalogs displayed
     createCatalog: Create a catalog
     noCatalogsCreated: You haven't created any catalogs yet.
     noCatalogsDisplayed: No results match the search criteria.
+    retry: Retry
   fr:
+    catalogs: Catalogues
     catalogDisplayed: Aucun catalogue | {displayed}/{count} catalogue affiché | {displayed}/{count} catalogues affichés
     createCatalog: Créer un catalogue
     noCatalogsCreated: Vous n'avez pas encore créé de catalogue.
     noCatalogsDisplayed: Aucun résultat ne correspond aux critères de recherche.
+    retry: Réessayer
 
 </i18n>
 
 <script setup lang="ts">
 import type { CatalogsGetRes } from '#api/doc'
 import { getAccountRole } from '@data-fair/lib-vue/session'
-import { mdiTransitConnection } from '@mdi/js'
+import { mdiRefresh, mdiTransitConnection } from '@mdi/js'
 import { useAgentState } from '@data-fair/lib-vue-agents'
 
 const session = useSessionAuthenticated()
@@ -144,7 +164,7 @@ useAgentState('catalogs', () => catalogsFetch.data.value && {
 watch(
   [() => catalogsFetch.data.value?.count, () => displayCatalogs.value.length],
   ([count, displayed]) => {
-    setBreadcrumbs([{ text: t('catalogDisplayed', { count: count ?? 0, displayed }) }])
+    setBreadcrumbs([{ text: count === undefined ? t('catalogs') : t('catalogDisplayed', { count, displayed }) }])
   },
   { immediate: true }
 )

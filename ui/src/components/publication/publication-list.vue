@@ -17,6 +17,12 @@
       />
     </v-col>
   </v-row>
+  <v-alert
+    v-else-if="publicationsStore.publicationsFetch.error.value"
+    :text="getErrorMsg(publicationsStore.publicationsFetch.error.value)"
+    color="error"
+    variant="outlined"
+  />
   <span
     v-else-if="!publicationsStore.count.value"
     class="d-flex justify-center text-title-large"
@@ -61,6 +67,7 @@
 </i18n>
 
 <script setup lang="ts">
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 
 // Used to filter the publications
 const { catalogId, dataFairDatasetId } = defineProps<{

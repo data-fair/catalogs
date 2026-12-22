@@ -18,6 +18,13 @@
     </v-col>
   </v-row>
 
+  <v-alert
+    v-else-if="importsFetch.error.value"
+    :text="getErrorMsg(importsFetch.error.value)"
+    color="error"
+    variant="outlined"
+  />
+
   <span
     v-else-if="!importsFetch.data.value?.count"
     class="d-flex justify-center text-title-large"
@@ -56,6 +63,7 @@
 
 <script setup lang="ts">
 import type { Import } from '#api/types'
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 
 const { catalogId } = defineProps<{
   catalogId: string
@@ -67,7 +75,8 @@ const importsFetch = useFetch<{ results: Import[], count: number }>(`${$apiPath}
   query: computed(() => ({
     showAll: session.state.user?.adminMode ? 'true' : undefined,
     catalogId
-  }))
+  })),
+  notifError: false
 })
 
 </script>

@@ -4,6 +4,12 @@
       v-if="catalogsFetch.loading.value"
       indeterminate
     />
+    <v-alert
+      v-else-if="catalogsFetch.error.value"
+      :text="getErrorMsg(catalogsFetch.error.value)"
+      color="error"
+      variant="outlined"
+    />
     <span
       v-else-if="!catalogsFetch.data.value?.results.length"
       class="d-flex justify-center text-title-large"
@@ -75,6 +81,7 @@
 
 <script setup lang="ts">
 import type { CatalogsGetRes } from '#api/doc'
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 
 const { t } = useI18n()
 const datasetId = useStringSearchParam('dataset-id')
@@ -95,7 +102,8 @@ const catalogsFetch = useFetch<CatalogsGetRes>(`${$apiPath}/catalogs`, {
     sort: 'updated.date:-1',
     select: '_id,title,plugin,capabilities',
     capabilities: 'createFolderInRoot,createFolder,createResource,replaceFolder,replaceResource'
-  }
+  },
+  notifError: false
 })
 
 // Check que le dataset est publié sur un site de publication
