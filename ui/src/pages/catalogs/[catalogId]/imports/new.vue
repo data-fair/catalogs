@@ -123,7 +123,7 @@
 <i18n lang="yaml">
   en:
     catalogs: Catalogs
-    createNewImport: Create a new import
+    createNewImport: Create an import
     datasetFromImport:
       text: This dataset was created from
       link: this import
@@ -146,7 +146,7 @@
 
   fr:
     catalogs: Catalogues
-    createNewImport: Créer un nouvel import
+    createNewImport: Créer un import
     datasetFromImport:
       text: Ce jeu de données à été créé depuis
       link: cet import

@@ -107,7 +107,7 @@
   en:
     catalogs: Catalogs
     publications: Publications
-    createNewPublication: Create new publication
+    createNewPublication: Create a publication
 
     actionLabels:
       createFolderInRoot: Create folder in root
@@ -135,7 +135,7 @@
   fr:
     catalogs: Catalogues
     publications: Publications
-    createNewPublication: Créer une nouvelle publication
+    createNewPublication: Créer une publication
 
     actionLabels:
       createFolderInRoot: Créer un dossier à la racine

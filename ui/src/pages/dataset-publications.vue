@@ -61,7 +61,7 @@
 
 <i18n lang="yaml">
   en:
-    createNewPublication: Create a new publication
+    createNewPublication: Create a publication
     createNewPublicationOn: 'Create a publication on "{catalog}"'
     noCatalogs: You have not yet configured any catalog that supports dataset publication.
     publicationSiteRequired: This catalog requires that the dataset be published on a portal. Please publish it on a portal before publishing to this catalog.
@@ -69,7 +69,7 @@
     catalogRequired: Please select a catalog
 
   fr:
-    createNewPublication: Créer une nouvelle publication
+    createNewPublication: Créer une publication
     createNewPublicationOn: 'Créer une publication sur "{catalog}"'
     noCatalogs: Vous n'avez pas encore configuré de catalogue qui supporte la publication de jeux de données.
     publicationSiteRequired: Ce catalogue nécessite que le jeu de données soit publié sur un portail. Veuillez le publier sur un portail avant de le publier sur ce catalogue.

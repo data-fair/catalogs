@@ -30,7 +30,7 @@ test.describe('dataset publications', () => {
 
     await page.getByRole('combobox', { name: 'Sélectionner un catalogue' }).click()
     await page.getByRole('option', { name: 'Catalog B' }).click()
-    await expect(page.getByRole('link', { name: 'Créer une nouvelle publication' }))
+    await expect(page.getByRole('link', { name: 'Créer une publication' }))
       .toHaveAttribute('href', `/data-fair/catalogs/${catalogs[1]._id}/publications/new?datasetId=dataset1`)
   })
 })

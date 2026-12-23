@@ -84,7 +84,7 @@
 
 <i18n lang="yaml">
   en:
-    createNewCatalog: Create a new catalog
+    createNewCatalog: Create a catalog
     deletedPlugin: "Deleted - {key}"
     importError: An import failed.
     notifications: Notifications
@@ -94,7 +94,7 @@
     showAllCatalogs: Show all catalogs
 
   fr:
-    createNewCatalog: Créer un nouveau catalogue
+    createNewCatalog: Créer un catalogue
     deletedPlugin: "Supprimé - {key}"
     importError: Un import a échoué.
     notifications: Notifications
