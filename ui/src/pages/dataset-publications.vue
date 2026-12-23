@@ -4,12 +4,17 @@
       v-if="catalogsFetch.loading.value"
       indeterminate
     />
-    <span
+    <v-alert
+      v-else-if="catalogsFetch.error.value"
+      :text="getErrorMsg(catalogsFetch.error.value)"
+      color="error"
+      variant="outlined"
+    />
+    <df-layout-empty-state
       v-else-if="!catalogsFetch.data.value?.results.length"
-      class="d-flex justify-center text-title-large"
-    >
-      {{ t('noCatalogs') }}
-    </span>
+      :icon="mdiTransitConnection"
+      :no-data-text="t('noCatalogs')"
+    />
     <template v-else>
       <!-- Create new publication -->
       <v-card class="mb-4">
@@ -56,7 +61,7 @@
 
 <i18n lang="yaml">
   en:
-    createNewPublication: Create a new publication
+    createNewPublication: Create a publication
     createNewPublicationOn: 'Create a publication on "{catalog}"'
     noCatalogs: You have not yet configured any catalog that supports dataset publication.
     publicationSiteRequired: This catalog requires that the dataset be published on a portal. Please publish it on a portal before publishing to this catalog.
@@ -64,7 +69,7 @@
     catalogRequired: Please select a catalog
 
   fr:
-    createNewPublication: Créer une nouvelle publication
+    createNewPublication: Créer une publication
     createNewPublicationOn: 'Créer une publication sur "{catalog}"'
     noCatalogs: Vous n'avez pas encore configuré de catalogue qui supporte la publication de jeux de données.
     publicationSiteRequired: Ce catalogue nécessite que le jeu de données soit publié sur un portail. Veuillez le publier sur un portail avant de le publier sur ce catalogue.
@@ -75,6 +80,8 @@
 
 <script setup lang="ts">
 import type { CatalogsGetRes } from '#api/doc'
+import { mdiTransitConnection } from '@mdi/js'
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 
 const { t } = useI18n()
 const datasetId = useStringSearchParam('dataset-id')
@@ -95,7 +102,8 @@ const catalogsFetch = useFetch<CatalogsGetRes>(`${$apiPath}/catalogs`, {
     sort: 'updated.date:-1',
     select: '_id,title,plugin,capabilities',
     capabilities: 'createFolderInRoot,createFolder,createResource,replaceFolder,replaceResource'
-  }
+  },
+  notifError: false
 })
 
 // Check que le dataset est publié sur un site de publication

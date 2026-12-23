@@ -198,8 +198,8 @@
     confirm: Confirm
     confirmDeleteCatalog: Do you really want to delete the catalog "{title}"? Deletion is permanent and data cannot be recovered.
     copy: " (copy)"
-    createNewImport: Create new import
-    createNewPublication: Create new publication
+    createNewImport: Create an import
+    createNewPublication: Create a publication
     delete: Delete catalog
     deleteCatalog: Delete catalog
     deletePublication: Delete also all publications of this catalog
@@ -224,8 +224,8 @@
     confirm: Confirmer
     confirmDeleteCatalog: Voulez-vous vraiment supprimer le catalogue "{title}" ? La suppression est définitive et les données ne pourront pas être récupérées.
     copy: " (copie)"
-    createNewImport: Créer un nouvel import
-    createNewPublication: Créer une nouvelle publication
+    createNewImport: Créer un import
+    createNewPublication: Créer une publication
     delete: Supprimer le catalogue
     deleteCatalog: Suppression du catalogue
     deletePublication: Supprimer également toutes les publications de ce catalogue

@@ -27,6 +27,12 @@
         />
       </v-col>
     </v-row>
+    <!-- List fetch failed -->
+    <df-layout-fetch-error
+      v-else-if="catalogsFetch.error.value"
+      :error="catalogsFetch.error.value"
+      :retry="catalogsFetch.refresh"
+    />
     <!-- No catalogs created -->
     <df-layout-empty-state
       v-else-if="!catalogsFetch.data.value?.results.length"
@@ -76,11 +82,13 @@
 
 <i18n lang="yaml">
   en:
+    catalogs: Catalogs
     catalogDisplayed: No catalogs | {displayed}/{count} catalog displayed | {displayed}/{count} catalogs displayed
     createCatalog: Create a catalog
     noCatalogsCreated: You haven't created any catalogs yet.
     noCatalogsDisplayed: No results match the search criteria.
   fr:
+    catalogs: Catalogues
     catalogDisplayed: Aucun catalogue | {displayed}/{count} catalogue affiché | {displayed}/{count} catalogues affichés
     createCatalog: Créer un catalogue
     noCatalogsCreated: Vous n'avez pas encore créé de catalogue.
@@ -144,7 +152,7 @@ useAgentState('catalogs', () => catalogsFetch.data.value && {
 watch(
   [() => catalogsFetch.data.value?.count, () => displayCatalogs.value.length],
   ([count, displayed]) => {
-    setBreadcrumbs([{ text: t('catalogDisplayed', { count: count ?? 0, displayed }) }])
+    setBreadcrumbs([{ text: count === undefined ? t('catalogs') : t('catalogDisplayed', { count, displayed }) }])
   },
   { immediate: true }
 )

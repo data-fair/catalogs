@@ -17,15 +17,20 @@
       />
     </v-col>
   </v-row>
-  <span
+  <v-alert
+    v-else-if="publicationsStore.publicationsFetch.error.value"
+    :text="getErrorMsg(publicationsStore.publicationsFetch.error.value)"
+    color="error"
+    variant="outlined"
+  />
+  <df-layout-empty-state
     v-else-if="!publicationsStore.count.value"
-    class="d-flex justify-center text-title-large"
-  >
-    {{ !!catalogId
-      ? t('noPublicationsFromCatalog')
-      : t('noPublicationsFromDataset')
-    }}
-  </span>
+    :btn-text="t('createPublication')"
+    :btn-to="`/catalogs/${catalogId}/publications/new`"
+    :can-create="!!catalogId"
+    :icon="mdiUpload"
+    :no-data-text="catalogId ? t('noPublicationsFromCatalog') : t('noPublicationsFromDataset')"
+  />
   <template v-else>
     <h3 class="text-headline-small mt-0 mb-4">
       {{ t('nbPublications', publicationsStore.count.value) }}
@@ -49,11 +54,13 @@
 
 <i18n lang="yaml">
   en:
+    createPublication: Create a publication
     nbPublications: 'No publications | 1 publication | {count} publications'
     noPublicationsFromDataset: This dataset is not yet published on any catalog
     noPublicationsFromCatalog: This catalog does not contain any publication yet
 
   fr:
+    createPublication: Créer une publication
     nbPublications: 'Aucune publication | 1 publication | {count} publications'
     noPublicationsFromDataset: Ce jeu de données n'est publié sur aucun catalogue
     noPublicationsFromCatalog: Ce catalogue ne contient pas encore de publications
@@ -61,6 +68,8 @@
 </i18n>
 
 <script setup lang="ts">
+import { mdiUpload } from '@mdi/js'
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 
 // Used to filter the publications
 const { catalogId, dataFairDatasetId } = defineProps<{

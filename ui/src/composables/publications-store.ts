@@ -15,7 +15,8 @@ export const createPublicationsStore = (catalogId?: string, dataFairDatasetId?: 
       showAll: session.state.user?.adminMode ? 'true' : undefined,
       catalogId,
       dataFairDatasetId
-    }))
+    })),
+    notifError: false
   })
 
   // Copy of fetch data, that can be edited

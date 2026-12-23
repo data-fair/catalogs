@@ -18,12 +18,21 @@
     </v-col>
   </v-row>
 
-  <span
+  <v-alert
+    v-else-if="importsFetch.error.value"
+    :text="getErrorMsg(importsFetch.error.value)"
+    color="error"
+    variant="outlined"
+  />
+
+  <df-layout-empty-state
     v-else-if="!importsFetch.data.value?.count"
-    class="d-flex justify-center text-title-large"
-  >
-    {{ t('noImports') }}
-  </span>
+    :btn-text="t('createImport')"
+    :btn-to="`/catalogs/${catalogId}/imports/new`"
+    :icon="mdiDownload"
+    :no-data-text="t('noImports')"
+    can-create
+  />
 
   <template v-else-if="importsFetch.data.value">
     <h3 class="text-headline-small mt-0 mb-4">
@@ -45,10 +54,12 @@
 
 <i18n lang="yaml">
   en:
+    createImport: Create an import
     nbImports: '{count} import | {count} imports'
     noImports: This catalog does not contain any imports
 
   fr:
+    createImport: Créer un import
     nbImports: '{count} import | {count} imports'
     noImports: Ce catalogue ne contient pas encore d'import
 
@@ -56,6 +67,8 @@
 
 <script setup lang="ts">
 import type { Import } from '#api/types'
+import { mdiDownload } from '@mdi/js'
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 
 const { catalogId } = defineProps<{
   catalogId: string
@@ -67,7 +80,8 @@ const importsFetch = useFetch<{ results: Import[], count: number }>(`${$apiPath}
   query: computed(() => ({
     showAll: session.state.user?.adminMode ? 'true' : undefined,
     catalogId
-  }))
+  })),
+  notifError: false
 })
 
 </script>
