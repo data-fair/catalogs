@@ -10,12 +10,11 @@
       color="error"
       variant="outlined"
     />
-    <span
+    <df-layout-empty-state
       v-else-if="!catalogsFetch.data.value?.results.length"
-      class="d-flex justify-center text-title-large"
-    >
-      {{ t('noCatalogs') }}
-    </span>
+      :icon="mdiTransitConnection"
+      :no-data-text="t('noCatalogs')"
+    />
     <template v-else>
       <!-- Create new publication -->
       <v-card class="mb-4">
@@ -81,6 +80,7 @@
 
 <script setup lang="ts">
 import type { CatalogsGetRes } from '#api/doc'
+import { mdiTransitConnection } from '@mdi/js'
 import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 
 const { t } = useI18n()
